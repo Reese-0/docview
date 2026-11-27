@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>不说破：人物、对话与腔调</title><style>:root{
+  --fg:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --blue:#2563eb; --blueL:#eff6ff; --blueB:#bfdbfe;
+  --amber:#b45309; --amberL:#fffbeb; --amberB:#fcd34d;
+  --green:#059669; --greenL:#ecfdf5;
+  --sidebar:290px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;
+  font-size:17px;line-height:1.9;letter-spacing:.02em;}
+@media (prefers-color-scheme:dark){
+  :root{--fg:#e5e7eb;--muted:#9ca3af;--line:#374151;--bg:#111827;--soft:#1f2937;
+    --blueL:#1e3a5f;--blueB:#1e40af;--amberL:#451a03;--amberB:#92400e;--greenL:#022c22}
+  a{color:#60a5fa}
+}
+
+/* 顶部进度条 */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));
+  width:0;z-index:100;transition:width .1s}
+
+/* 封面 */
+header{padding:56px 40px 34px;border-bottom:1px solid var(--line);max-width:1100px;margin:0 auto}
+h1{font-size:31px;line-height:1.4;margin:0 0 6px;font-weight:700;letter-spacing:.01em}
+.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:20px;
+  padding:3px 13px;font-size:12.5px;color:var(--muted);font-family:"Noto Sans CJK SC",sans-serif}
+.chip b{color:var(--fg);font-weight:600}
+.notice{background:var(--amberL);border:1px solid var(--amberB);border-left:4px solid var(--amber);
+  border-radius:6px;padding:14px 18px;font-size:13.5px;line-height:1.75;margin-top:8px;
+  font-family:"Noto Sans CJK SC",sans-serif}
+.notice b{color:var(--amber)}
+
+/* 布局 */
+.wrap{display:flex;gap:44px;max-width:1100px;margin:0 auto;padding:0 40px 100px}
+nav{width:var(--sidebar);flex-shrink:0;position:sticky;top:22px;align-self:flex-start;
+  max-height:calc(100vh - 44px);overflow-y:auto;font-family:"Noto Sans CJK SC",sans-serif}
+nav .nt{font-size:12px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.1em;margin-bottom:10px;font-weight:600}
+nav a{display:block;padding:5px 11px;color:var(--muted);text-decoration:none;
+  font-size:13.5px;border-left:2px solid transparent;border-radius:0 4px 4px 0;
+  transition:.15s;line-height:1.6}
+nav a:hover{color:var(--fg);background:var(--soft)}
+nav a.on{color:var(--blue);border-left-color:var(--blue);background:var(--blueL);font-weight:600}
+nav a .tt{color:var(--muted);font-size:11.5px;margin-left:5px;font-weight:400}
+main{flex:1;min-width:0;max-width:720px}
+
+h2{font-size:24px;margin:52px 0 16px;padding-bottom:9px;border-bottom:2px solid var(--line);
+  font-weight:700;scroll-margin-top:20px}
+h2:first-of-type{margin-top:32px}
+h3{font-size:19px;margin:34px 0 11px;font-weight:650;scroll-margin-top:20px;line-height:1.5}
+h4{font-size:16.5px;margin:24px 0 8px;font-weight:650;color:var(--fg)}
+p{margin:0 0 15px}
+a{color:var(--blue)}
+ul,ol{margin:0 0 15px;padding-left:23px}
+li{margin-bottom:6px}
+strong{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:3px;
+  padding:1px 5px;font-size:.87em;font-family:"Noto Sans Mono CJK SC",monospace}
+
+/* 原话块 */
+blockquote,blockquote.quote{background:var(--blueL);border-left:3px solid var(--blue);
+  padding:13px 18px;margin:15px 0;border-radius:0 6px 6px 0;
+  font-size:16px;line-height:1.85;position:relative}
+blockquote:before,blockquote.quote:before{content:"原话";position:absolute;top:-9px;left:13px;
+  background:var(--blue);color:#fff;font-size:10.5px;padding:1px 8px;border-radius:3px;
+  font-family:"Noto Sans CJK SC",sans-serif;font-weight:600;letter-spacing:.06em}
+blockquote .ts,blockquote.quote .ts{display:inline-block;margin-left:9px;font-size:12px;
+  color:var(--blue);text-decoration:none;font-family:"Noto Sans CJK SC",sans-serif;
+  background:rgba(255,255,255,.6);padding:1px 7px;border-radius:3px;font-weight:600}
+blockquote .ts:hover,blockquote.quote .ts:hover{background:#fff;text-decoration:underline}
+blockquote .qn{font-size:12px;color:var(--muted);margin-top:7px;
+  font-family:"Noto Sans CJK SC",sans-serif;line-height:1.6}
+blockquote .qts{margin-right:2px}
+
+/* 推断块 */
+.infer{background:var(--amberL);border:1px dashed var(--amberB);
+  border-left:3px solid var(--amber);padding:12px 17px;margin:14px 0;
+  border-radius:0 6px 6px 0;font-size:15.5px;line-height:1.8}
+.infer:before{content:"整理者推断";display:block;font-size:10.5px;color:var(--amber);
+  font-family:"Noto Sans CJK SC",sans-serif;font-weight:700;letter-spacing:.06em;
+  margin-bottom:4px}
+
+/* 低置信 */
+.lc{background:var(--soft);border-bottom:1px dashed var(--muted);
+  color:var(--muted);font-size:14.5px;padding:1px 3px}
+.lc:after{content:" [转写置信度低·待核]";font-size:11.5px;color:var(--amber);
+  font-family:"Noto Sans CJK SC",sans-serif}
+
+/* 截图 */
+figure{margin:20px 0;background:var(--soft);border:1px solid var(--line);
+  border-radius:9px;overflow:hidden}
+figure img{width:100%;display:block;cursor:zoom-in}
+figcaption{padding:9px 14px;font-size:12.5px;color:var(--muted);
+  font-family:"Noto Sans CJK SC",sans-serif;line-height:1.7}
+figure .why{margin:0;padding:0 14px 13px;font-size:12.5px;color:var(--muted);
+  font-family:"Noto Sans CJK SC",sans-serif;line-height:1.7}
+figcaption .t{color:var(--blue);font-weight:600;margin-right:7px}
+figcaption .ot{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);
+  color:var(--fg);opacity:.85;font-size:12px;max-height:66px;overflow:hidden}
+
+/* 图表 */
+.chart{margin:24px 0;padding:18px 16px;background:var(--soft);
+  border:1px solid var(--line);border-radius:9px}
+.chart .ct{font-size:15px;font-weight:650;margin-bottom:4px}
+.chart .cs{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.7}
+.chart svg{display:block;width:100%;height:auto}
+.badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:3px;
+  font-family:"Noto Sans CJK SC",sans-serif;font-weight:700;margin-right:6px;
+  vertical-align:2px;letter-spacing:.04em}
+.badge.a{background:var(--greenL);color:var(--green);border:1px solid var(--green)}
+.badge.b{background:var(--blueL);color:var(--blue);border:1px solid var(--blue)}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;
+  font-family:"Noto Sans CJK SC",sans-serif}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;
+  vertical-align:top;line-height:1.7}
+th{background:var(--soft);font-weight:650;white-space:nowrap}
+td.ts{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--blue);
+  font-weight:600;cursor:pointer}
+tr:hover td{background:var(--soft)}
+/* 表格辅助类 */
+td.num,th.num{white-space:nowrap;font-variant-numeric:tabular-nums;
+  font-family:"Noto Sans CJK SC",sans-serif;color:var(--muted)}
+td.raw{color:var(--amber);font-family:"Noto Sans CJK SC",sans-serif}
+td.dim,th.dim{color:var(--muted);font-size:13px}
+td.mk{white-space:nowrap;font-weight:650;font-size:13.5px}
+table.shotidx td:nth-child(3){font-weight:600}
+/* 置信度标签 */
+.conf{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:10px;
+  font-weight:650;white-space:nowrap;line-height:1.8}
+.conf.c-ok{background:var(--greenL);color:var(--green);border:1px solid var(--green)}
+.conf.c-mid{background:var(--blueL);color:var(--blue);border:1px solid var(--blue)}
+.conf.c-low{background:var(--amberL);color:var(--amber);border:1px solid var(--amber)}
+
+
+/* ===== 知识手册组件 ===== */
+.howto{margin:20px 0;padding:16px 18px;background:var(--soft);
+  border:1px solid var(--line);border-radius:9px}
+.howto .ht-h{font-size:13px;font-weight:700;color:var(--blue);
+  letter-spacing:.06em;margin-bottom:10px}
+.howto .ht-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.howto .ht-i{background:var(--bg);border:1px solid var(--line);
+  border-radius:7px;padding:11px 13px;font-size:13.5px;line-height:1.75}
+.howto .ht-i b{display:block;color:var(--fg);margin-bottom:4px;font-size:14px}
+.howto .ht-i p{margin:0;color:var(--muted)}
+
+/* 速读框 */
+.keybox{margin:16px 0 22px;padding:14px 18px;background:var(--blueL);
+  border:1px solid var(--blue);border-left:4px solid var(--blue);border-radius:8px}
+.keybox .kb-h{font-size:11.5px;font-weight:700;color:var(--blue);
+  letter-spacing:.1em;margin-bottom:9px}
+.keybox ul{margin:0;padding-left:19px}
+.keybox li{margin:5px 0;line-height:1.78;font-size:14.5px}
+
+/* 动手做 */
+.todobox{margin:18px 0 24px;padding:14px 18px;background:var(--greenL);
+  border:1px solid var(--green);border-left:4px solid var(--green);border-radius:8px}
+.todobox .tb-h{font-size:11.5px;font-weight:700;color:var(--green);
+  letter-spacing:.1em;margin-bottom:9px}
+.todobox ol{margin:0;padding-left:20px}
+.todobox li{margin:6px 0;line-height:1.78;font-size:14.5px}
+
+/* 例题框 */
+.egbox{margin:18px 0;padding:13px 18px;background:var(--amberL);
+  border:1px dashed var(--amberB);border-radius:8px}
+.egbox .eg-h{font-size:11.5px;font-weight:700;color:var(--amber);
+  letter-spacing:.08em;margin-bottom:8px}
+.egbox p{margin:0 0 8px;line-height:1.8;font-size:14.5px}
+.egbox p:last-child{margin-bottom:0}
+.egbox b{color:var(--fg)}
+
+/* 方法总表 */
+.methodtbl{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.methodtbl th,.methodtbl td{border:1px solid var(--line);
+  padding:10px 12px;text-align:left;vertical-align:top;line-height:1.72}
+.methodtbl th{background:var(--soft);font-weight:650;white-space:nowrap}
+.methodtbl td.step{white-space:nowrap;font-weight:650;color:var(--blue);
+  font-variant-numeric:tabular-nums}
+.methodtbl tr:hover td{background:var(--soft)}
+.methodtbl code{background:var(--soft);padding:1px 5px;border-radius:3px;
+  font-size:13px;font-family:ui-monospace,monospace}
+
+
+/* 体例图例 */
+.lgd{display:inline-block;font-size:11.5px;font-weight:650;padding:1px 8px;
+  border-radius:3px;margin:0 3px;white-space:nowrap}
+.lgd.k{background:var(--blueL);color:var(--blue);border:1px solid var(--blue)}
+.lgd.e{background:var(--amberL);color:var(--amber);border:1px dashed var(--amberB)}
+.lgd.d{background:var(--greenL);color:var(--green);border:1px solid var(--green)}
+h3.h3s{margin-top:30px}
+.chart .lvl{display:block;margin-top:4px;font-size:12px;font-weight:500;
+  color:var(--muted);letter-spacing:0}
+
+/* 折叠 */
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0;
+  background:var(--soft);overflow:hidden}
+summary{padding:12px 17px;cursor:pointer;font-weight:650;font-size:15px;
+  font-family:"Noto Sans CJK SC",sans-serif;list-style:none}
+summary:before{content:"▸ ";color:var(--blue)}
+details[open] summary:before{content:"▾ "}
+summary:hover{background:var(--blueL)}
+.dbody{padding:4px 17px 15px;font-size:14.5px;line-height:1.9}
+.dbody .ln{padding:5px 0;border-bottom:1px dotted var(--line);display:flex;gap:11px}
+.dbody .ln:last-child{border:0}
+.dbody .lt{flex-shrink:0;color:var(--blue);font-size:12px;font-weight:600;
+  font-variant-numeric:tabular-nums;padding-top:3px;width:62px;
+  font-family:"Noto Sans Mono CJK SC",monospace}
+
+.seg{border-left:2px solid var(--line);padding-left:15px;margin:13px 0;scroll-margin-top:20px}
+.seg .sh{font-size:12px;color:var(--muted);font-family:"Noto Sans CJK SC",sans-serif;
+  margin-bottom:3px}
+.seg .sb{font-size:15.5px;line-height:1.85}
+
+/* 灯箱 */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:200;
+  align-items:center;justify-content:center;cursor:zoom-out;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94%;max-height:92%;border-radius:6px}
+#lb .cap{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  color:#fff;font-size:13.5px;background:rgba(0,0,0,.65);padding:8px 17px;
+  border-radius:6px;max-width:80%;text-align:center;line-height:1.7}
+
+footer{border-top:1px solid var(--line);padding:28px 40px 60px;max-width:1100px;
+  margin:0 auto;color:var(--muted);font-size:12.5px;
+  font-family:"Noto Sans CJK SC",sans-serif;line-height:1.9}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;gap:0;padding:0 22px 70px}
+  nav{position:static;width:100%;max-height:none;margin-bottom:26px;
+    border-bottom:1px solid var(--line);padding-bottom:16px}
+  header{padding:36px 22px 26px}
+  h1{font-size:25px}
+  body{font-size:16px}
+}
+@media print{
+  nav,#prog,#lb{display:none!important}
+  body{font-size:11pt}
+  details{border:0}
+  details .dbody{display:block!important}
+  h2{page-break-after:avoid}
+  figure{page-break-inside:avoid}
+}
+/* ---- 打印友好：导出 PDF 时隐藏交互件 ---- */
+@media print{
+  nav,#prog,#lb{display:none!important}
+  .wrap{display:block;padding:0}
+  body{font-size:11pt}
+  .chart,.keybox,.todobox,.egbox,.tw{break-inside:avoid}
+}
+
+</style><script>const URL="https://www.bilibili.com/video/BV1KBEm6tEmj";</script></head><body><div id="prog"></div><header><a class="kbback" href="../index.html" title="返回知识库"><span class="ar">←</span>返回我的知识库</a><h1>不说破：人物、对话与腔调</h1><div class="sub">B 站《写作入门教程》四集合订 · 把信息扣住，让读者自己补上</div><div class="meta"><span class="chip">原始时长 <b>9 分 21 秒</b></span><span class="chip">转写 <b>167 段 / 2939 字</b></span><span class="chip">画面 <b>立绘口播 · 烧录字幕</b></span><span class="chip">校订 <b>见附录</b></span></div><div class="notice"><b>方法说明与局限</b><br>四集为立绘口播视频，画面无板书，底部有烧录字幕。校订采用双来源互证：语音识别提供时间轴与初稿，画面字幕逐段 OCR 作为一手证据，冲突时以字幕为准。其中第二集 00:49–01:21 语音识别整体失败（输出无关文本并丢失 30 秒讲解），该段全部由字幕 OCR 重建，详见附录 B。正文所有引文均带时间戳，可跳回原片核对。</div></header><div class="wrap"><nav><div class="nt">目录</div><a href="#c0">00 总纲<span class="tt">四集讲的是同一件事</span></a><a href="#c1">01 掩饰<span class="tt">人物在藏什么</span></a><a href="#c2">02 匮乏<span class="tt">写不出来的那部分</span></a><a href="#c3">03 对话<span class="tt">为什么必须少写</span></a><a href="#c4">04 对话的真相<span class="tt">说话是为了掩饰</span></a><a href="#c5">05 腔调<span class="tt">作者绷住，读者才绷不住</span></a><a href="#c6">06 收束<span class="tt">一条规则，四道检查</span></a><a href="#c7">附录<span class="tt">校订记录与时间轴</span></a></nav><main><section id="c0"><h2><span class="num">00</span>总纲：四集讲的是同一件事</h2><p class="lead">这四集表面上各讲一个题：怎么用掩饰写人物、什么叫匮乏、对话怎么写、叙述腔调怎么克制。但它们共享同一个机制——<strong>把信息扣住一部分，让读者自己补上</strong>。补上去的那部分，读者会当成自己发现的，因此比作者直接给的更可信、更难忘。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>人物不是靠「他很难过」写出来的，是靠他为了不让你看出难过而做的那些事写出来的。</li><li>越激烈的场景越不该正面写，因为文字到不了那里；写痕迹，让读者在脑内还原。</li><li>作者的克制不是冷淡，是把情绪的表达权交给读者——他不哭，读者才哭。</li></ul></div><p>这个机制可以拆成三步，四集分别落在不同的位置上：</p><div class="chart"><div class="ct">同一个机制，四个落点 <span class="badge a">核心结构</span></div><svg viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif"><text x="16" y="24" font-size="15" font-weight="600" fill="#1a1a1a">缺口—掩饰—泄露—补全</text><rect x="20" y="44" width="660" height="62" rx="7" fill="#2563eb" fill-opacity="0.09" stroke="#2563eb" stroke-width="1.4"/><rect x="20" y="44" width="5" height="62" rx="2.5" fill="#2563eb"/><text x="42" y="68" font-size="13.5" font-weight="600" fill="#1a1a1a">① 缺口</text><text x="42" y="89" font-size="11.5" fill="#6b7280">有一个东西被扣住：脆弱、激烈场景、真实想法、作者的情绪</text><path d="M350 109 L350 127" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="132" width="660" height="62" rx="7" fill="#7c3aed" fill-opacity="0.09" stroke="#7c3aed" stroke-width="1.4"/><rect x="20" y="132" width="5" height="62" rx="2.5" fill="#7c3aed"/><text x="42" y="156" font-size="13.5" font-weight="600" fill="#1a1a1a">② 掩饰 / 省略</text><text x="42" y="177" font-size="11.5" fill="#6b7280">人物用行为盖住它；作者用转述、沉默、克制语言绕开它</text><path d="M350 197 L350 215" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="220" width="660" height="62" rx="7" fill="#059669" fill-opacity="0.09" stroke="#059669" stroke-width="1.4"/><rect x="20" y="220" width="5" height="62" rx="2.5" fill="#059669"/><text x="42" y="244" font-size="13.5" font-weight="600" fill="#1a1a1a">③ 泄露</text><text x="42" y="265" font-size="11.5" fill="#6b7280">盖的动作本身暴露了它：砸电视、淤青、修电路师傅那句话、绷紧的嗓子</text><path d="M350 285 L350 303" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="308" width="660" height="62" rx="7" fill="#d97706" fill-opacity="0.09" stroke="#d97706" stroke-width="1.4"/><rect x="20" y="308" width="5" height="62" rx="2.5" fill="#d97706"/><text x="42" y="332" font-size="13.5" font-weight="600" fill="#1a1a1a">④ 读者补全</text><text x="42" y="353" font-size="11.5" fill="#6b7280">读者完成推断，并把这个推断当成自己的发现</text><path d="M350 373 L350 391" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="396" width="660" height="62" rx="7" fill="#dc2626" fill-opacity="0.09" stroke="#dc2626" stroke-width="1.4"/><rect x="20" y="396" width="5" height="62" rx="2.5" fill="#dc2626"/><text x="42" y="420" font-size="13.5" font-weight="600" fill="#1a1a1a">⑤ 可信</text><text x="42" y="441" font-size="11.5" fill="#6b7280">自己发现的东西不需要被说服，所以它成立</text><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="3.5" refY="3" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#6b7280"/></marker></defs><text x="20" y="472" font-size="10.5" fill="#6b7280">依据 P02 00:04 / P04 00:26 / P07 01:12 / P10 00:48</text></svg></div><p>这条链有一个反直觉的推论：<strong>你越想让人感受到什么，越不能直接写那个东西。</strong>因为直接写等于替读者完成推断，而替读者完成的部分，他不会认领。</p><p>需要说明的是，这不是「写得含糊就好」的意思。四集里反复出现的一个前提是：被扣住的东西必须在别处被<strong>足够精确地</strong>写出来——写砸电视的动作、写淤青、写修电路师傅那句突兀的自我表扬。缺口的位置要空，缺口周围要实。这一点在后面的每一章里都会以不同形式出现。</p></section><section id="c1"><h2><span class="num">01</span>掩饰：人物在藏什么</h2><p class="lead">写人物最容易掉的坑，是把他写成一个「有性格设定的人」。而这集给了一个更硬的抓手：不要写他是什么样的人，写他正在害怕什么，以及他为了不让人看出来，做了什么。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>掩饰是人物最自然的反应，也是最能暴露他脆弱角落的行为。</li><li>同一句台词，如果是为了掩饰而说，就有了两层意思——这就是戏剧张力的来源。</li><li>不同处境下害怕的东西不同，掩饰手段也不同；这些手段的总和，就是一个位置上的人的「共通印象」。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="4" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=4" target="_blank" rel="noopener">P02 00:04</a></span>让人物真实可信最主要就是靠写他的掩饰,掩饰是人物最自然的反应,同时因为掩饰其实是暴露了角色内心的脆弱角落,因此也就具有着巨大的戏剧张力。</blockquote><p>这句话里有个小小的逻辑跳跃，值得展开：掩饰的目的是<strong>不被看见</strong>，但它偏偏是<strong>最容易被看见</strong>的行为。因为掩饰总要做点什么——说一句多余的话、摆一个不自然的姿势、突然对某个无关的事发表意见——而这些多余的动作，恰好标出了他不愿被触碰的地方。</p><blockquote><span class="qts"><a class="ts" data-t="17" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=17" target="_blank" rel="noopener">P02 00:17</a></span>想要把一个角色写好就要时刻留意这个角色的脆弱是什么,需要怎么掩饰。</blockquote><p>注意这个句子的结构：先问「脆弱是什么」，再问「需要怎么掩饰」。前者决定人物的内核，后者决定他的行为方式。写作时如果只做第一步，你会得到一个「有创伤背景的人」；做完第二步，你才会得到一个会动的人。</p><h3>1.1 《盗火线》：一句台词的两层</h3><p>讲者举的第一个例子是一场捉奸戏：</p><blockquote><span class="qts"><a class="ts" data-t="23" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=23" target="_blank" rel="noopener">P02 00:22</a></span>比如诺兰最喜欢的电影之一《盗火线》的一场戏,主角回到家里发现妻子出轨了,出轨的对象正坐在主角的沙发上看电视。妻子看到主角回来了，自然是又恐惧又愧疚的，他没有道歉或者示弱，而是反过来。</blockquote><p>讲者提到这是诺兰最喜欢的电影之一，并对这场戏做了一个精确的拆解。</p><p>妻子的反应是「又恐惧又愧疚」，但她没有道歉，也没有示弱，反而冷着脸训斥丈夫。这是第一层掩饰：用攻击盖住心虚。而丈夫这一边：</p><blockquote><span class="qts"><a class="ts" data-t="42" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=42" target="_blank" rel="noopener">P02 00:41</a></span>主角是很害怕失去自己的妻子的，但他同样不会直接表现出来。</blockquote><p>他走到出轨对象面前，说的是：</p><blockquote><span class="qts"><a class="ts" data-t="47" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=47" target="_blank" rel="noopener">P02 00:46</a></span>他走到妻子的出轨对象前，大声说，你可以跟我的老婆发生那种关系,但是你不可以看我买的电视。</blockquote><p>然后：</p><blockquote><span class="qts"><a class="ts" data-t="58" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=58" target="_blank" rel="noopener">P02 00:57</a></span>就像是小猫,不会在捕猎时露出凶狠的表情,而是在害怕的时候、应激的时候才会哈气,展示它的攻击性。对于人类也是一样。</blockquote><p>这段类比把机制讲清楚了：<strong>凶狠的表情不来自强大，来自恐惧。</strong>那只猫不是在捕猎，它是在应激。同样，这个男人说的那句话之所以荒唐（你可以睡我老婆，但不能看我的电视），是因为他要捍卫的根本不是电视——他需要一个具体的、可砸的东西，来代替他说不出口的那句「我不能失去你」。</p><p>紧接着他把电视砸了。这个动作是全段的落点：语言还在掩饰，动作已经招了。读者看到砸电视的那一刻，同时接收到了两件事——他在演一个不在乎的人，以及他根本演不好。</p><h3>1.2 死亡 flag：为什么要说「等我们回去」</h3><p>第二个例子更精妙，因为它解释了一个被用滥的桥段：</p><blockquote><span class="qts"><a class="ts" data-t="68" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=68" target="_blank" rel="noopener">P02 01:07</a></span>经常被拿来吐槽的死亡flag:一堆人在战壕里,有个人说等我们回去了就怎么怎么样,后来就都死了。背后的逻辑应该是知道自己回不去了,为了掩饰自己的绝望才会这么说的。</blockquote><p>战壕里有人说「等我们回去了就怎么怎么样」，后来这些人都死了。</p><blockquote><span class="qts"><a class="ts" data-t="75" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=75" target="_blank" rel="noopener">P02 01:15</a></span>背后的逻辑应该是知道自己回不去了,为了掩饰自己的绝望才会这么说的。如果这场仗打得很顺利,没有死过人的时候，是没有任何理由去说这种话的。</blockquote><p>这个分析之所以成立，是因为它把「死亡 flag」从一个叙事套路还原成了一个心理动作：人不会无缘无故地谈论未来，只有在未来不成立的时候，谈论未来才是一种自我安慰。所以那句话本身就是证据——它在暗示说话的人已经知道了结局。</p><blockquote><span class="qts"><a class="ts" data-t="86" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=86" target="_blank" rel="noopener">P02 01:26</a></span>角色只会关注眼前的事</blockquote><p>这句是整段的方法论总结。一个人在正常状态下，注意力落在眼前的具体事务上（比如昨晚用烟做赌注打牌）；一旦他开始谈论「以后」，说明「以后」已经成了问题。所以：</p><blockquote><span class="qts"><a class="ts" data-t="91" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=91" target="_blank" rel="noopener">P02 01:31</a></span>所以一些作品中，用角色的死亡flag，当做情节急转直下的转折点，就很奇怪了。</blockquote>反过来，如果作者只是把死亡 flag 当成让情节急转直下的机关，就会出现那种「很奇怪」的效果——人物在没有理由的时候说了那句话，读者只会觉得作者在打信号。<h3>1.3 两种混混：掩饰弱小与掩饰无知</h3><p>第三个例子从个体转向类型，讲的是「位置」：</p><blockquote><span class="qts"><a class="ts" data-t="101" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=101" target="_blank" rel="noopener">P02 01:41</a></span>比如一些作品里的，这些小混混往往打扮得很夸张,动作和语言也都很激烈,这是为了掩饰他们自身的弱小,尽量避免被别人当作目标。而作品里真正的黑帮大佬往往穿着朴素,就是普通的西装,他们不苟言笑,经常一言不发。</blockquote><p>两种人看起来完全相反，但机制是同一个：都在掩饰。区别只在掩饰的内容：</p><blockquote><span class="qts"><a class="ts" data-t="118" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=118" target="_blank" rel="noopener">P02 01:57</a></span>这些黑帮大佬是在掩饰他们并非对情况无所不知,贸然说话可能会说错话,被小弟发现,哦,原来大哥是这么想的,那我还应该继续追随他吗?或者能不能直接篡位?。</blockquote><p>黑帮大佬怕的不是被打，是被看出「他也不知道」。</p><p>这个对照很有用，因为它说明<strong>掩饰的形式由处境决定，而不是由性格决定</strong>。小混混的张扬和大佬的沉默，都可能是同一种东西：对外界评价的高度敏感。如果你只按性格写（「他是个嚣张的人」「他是个沉稳的人」），你写出来的是刻板印象；如果按处境写，同样的行为就有了重量。</p><blockquote><span class="qts"><a class="ts" data-t="131" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=131" target="_blank" rel="noopener">P02 02:10</a></span>不同的处境下，角色害怕的东西是不一样的，采取的掩饰手段也不一样，这些掩饰手段就构成了，某一个位置上的角色，给人的共通印象。</blockquote><p>「共通印象」这个词值得注意：它不是「典型性格」，而是<strong>同一位置的人共享的一套行为反应</strong>。写好了，读者会觉得「对，这种人就是这样」，而不是「作者在给我贴标签」。</p><h3>1.4 写作时问的两个问题</h3><p>这一集最后收在两句话上，可以直接当检查表用：</p><blockquote><span class="qts"><a class="ts" data-t="140" href="https://www.bilibili.com/video/BV1KBEm6tEmj?t=140" target="_blank" rel="noopener">P02 02:20</a></span>在写一个角色行动时，可以先问一下自己，角色目前在害怕什么，他会怎么掩饰呢。</blockquote><div class="todobox"><div class="tb-h">动手做 · 4 项</div><ol><li>给每个主要人物写一行：他现在最怕被别人看出什么？（不是「他的性格是什么」）</li><li>再写一行：他为了不被看出这个，会做什么多余的事？（说话、动作、习惯）</li><li>检查初稿：这个人物的关键场景里，有没有出现那件「多余的事」？没有就补上。</li><li>反过来用：如果一句话你写得很顺、很符合人物「设定」，问一下它是不是在掩饰什么；如果不是，它可能只是信息。</li></ol></div></section><section id="c2"><h2><span class="num">02</span>匮乏：写不出来的那部分</h2><p class="lead">这一集的名字来自一个观察：文字永远到不了最激烈的地方。既然如此，就不要假装到了——把镜头移开，写它留下的痕迹。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>越是想写激烈，越不要直接写激烈；让场景变成转述，力量反而更大。</li><li>文字与真实感受之间有一道「不可逾越的裂缝」，越精准的形容词越容易掉进去。</li><li>沉默、未交代的过往、贫瘠的描写，都是同一种匮乏的不同用法。</li></ul></div><p>这一集的开场很特别，讲者在解释自己上一集为什么说「类似的技巧还有很多，就不一一列举了」：</p><blockquote><span class="qts"><a class="ts" data-t="157" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=0" target="_blank" rel="noopener">P04 00:00</a></span>上一期的结尾的时候我说,类似的技巧很多,不一一列举,其实这句话里也有一个讲述的技巧,如果在这里罗列一堆写作技巧,那会让观众觉得写作只有我提到的这些技巧而已,只有我不把它完全说出来,才能是无限的。这就是一个还蛮有趣的思路。</blockquote><p>这句话本身就是匮乏的一次示范：如果全部说出来，读者会以为写作只有这些技巧。</p><p>这个思路的名字很朴素：<a class="ts" data-t="174" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=18" target="_blank" rel="noopener">P04 00:17</a>「就是利用匮乏」。</p><h3>2.1 家暴：一个暴力镜头都不写</h3><blockquote><span class="qts"><a class="ts" data-t="174" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=18" target="_blank" rel="noopener">P04 00:18</a></span>就是利用匮乏，当你去描写一个激烈的场景时，有时可能发现，无论怎么写都没法达到。</blockquote><p>问题不在于作者不够用力，而在于用力也到不了。</p><blockquote><span class="qts"><a class="ts" data-t="182" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=25" target="_blank" rel="noopener">P04 00:25</a></span>你可以采取的一个技巧，就是不要直接去描写这个场景，而是让这个场景变成一种转述。</blockquote><p>具体怎么写：</p><blockquote><span class="qts"><a class="ts" data-t="188" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=31" target="_blank" rel="noopener">P04 00:31</a></span>比如你要写一个，父亲对孩子的家暴，可以一个暴力场景都不写，只写孩子带着。</blockquote><p>整段没有一个暴力动作，只有一个孩子在吃面，脸上带着淤青。</p><blockquote><span class="qts"><a class="ts" data-t="196" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=39" target="_blank" rel="noopener">P04 00:39</a></span>或者是在多年以后的某次对话里，静静地把这件事亲口讲出来。</blockquote><p>或者隔很多年，让当事人自己在对话里平静地讲出来。</p><p>为什么这比正面写更有效？讲者给的理由不是「含蓄更高级」，而是一个认识论上的判断：</p><blockquote><span class="qts"><a class="ts" data-t="200" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=44" target="_blank" rel="noopener">P04 00:43</a></span>平静的场景，有时能调动起远超任何激烈场景的汹涌力量。直接描写的问题是,对于亲身经历过类似事件的人来说,会轻易暴露出文字与真实的感受之间不可逾越的裂缝,显现出文字本身的匮乏。</blockquote><p>对于真正经历过类似事件的人，任何正面描写都会暴露那道裂缝——文字写不出那个感受，写出来就是假的。</p><blockquote><span class="qts"><a class="ts" data-t="216" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=60" target="_blank" rel="noopener">P04 00:59</a></span>放到电影里,这也是为什么导演总会避免直接拍演员对着镜头哭,更好的办法是反过来利用这种匮乏调动读者的想象力,让读者根据各种痕迹在脑海中还原出原本的激烈场景。</blockquote><p>这段话里有个关键的词：「痕迹」。转述写的就是痕迹——淤青是痕迹，多年后平静的语气是痕迹，面碗端得稳也是痕迹。痕迹不承载情绪，但它是情绪存在过的物证。读者从物证反推事件，反推出来的版本一定比他读到的更可怕，因为那是他自己造的。</p><div class="chart"><div class="ct">从正面描写到痕迹 <span class="badge a">核心结构</span></div><svg viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif"><text x="16" y="24" font-size="15" font-weight="600" fill="#1a1a1a">为什么移开镜头反而更狠</text><rect x="20" y="44" width="660" height="62" rx="7" fill="#2563eb" fill-opacity="0.09" stroke="#2563eb" stroke-width="1.4"/><rect x="20" y="44" width="5" height="62" rx="2.5" fill="#2563eb"/><text x="42" y="68" font-size="13.5" font-weight="600" fill="#1a1a1a">要写的事</text><text x="42" y="89" font-size="11.5" fill="#6b7280">父亲对孩子的家暴</text><path d="M350 109 L350 127" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="132" width="660" height="62" rx="7" fill="#7c3aed" fill-opacity="0.09" stroke="#7c3aed" stroke-width="1.4"/><rect x="20" y="132" width="5" height="62" rx="2.5" fill="#7c3aed"/><text x="42" y="156" font-size="13.5" font-weight="600" fill="#1a1a1a">正面写</text><text x="42" y="177" font-size="11.5" fill="#6b7280">写动作、写哭喊——文字在这里必然失真</text><path d="M350 197 L350 215" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="220" width="660" height="62" rx="7" fill="#059669" fill-opacity="0.09" stroke="#059669" stroke-width="1.4"/><rect x="20" y="220" width="5" height="62" rx="2.5" fill="#059669"/><text x="42" y="244" font-size="13.5" font-weight="600" fill="#1a1a1a">改写痕迹</text><text x="42" y="265" font-size="11.5" fill="#6b7280">孩子带着淤青，平静地吃一碗面</text><path d="M350 285 L350 303" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="308" width="660" height="62" rx="7" fill="#d97706" fill-opacity="0.09" stroke="#d97706" stroke-width="1.4"/><rect x="20" y="308" width="5" height="62" rx="2.5" fill="#d97706"/><text x="42" y="332" font-size="13.5" font-weight="600" fill="#1a1a1a">读者反推</text><text x="42" y="353" font-size="11.5" fill="#6b7280">他为什么这么平静？之前发生了什么？</text><path d="M350 373 L350 391" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="396" width="660" height="62" rx="7" fill="#dc2626" fill-opacity="0.09" stroke="#dc2626" stroke-width="1.4"/><rect x="20" y="396" width="5" height="62" rx="2.5" fill="#dc2626"/><text x="42" y="420" font-size="13.5" font-weight="600" fill="#1a1a1a">更强的效果</text><text x="42" y="441" font-size="11.5" fill="#6b7280">读者自己造出的画面，比作者能写的更狠</text><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="3.5" refY="3" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#6b7280"/></marker></defs><text x="20" y="472" font-size="10.5" fill="#6b7280">依据 P04 00:31–00:59</text></svg></div><h3>2.2 三个常见应用</h3><p>讲者说这个思路「还有其他同样常见的应用」，列了三条：</p><blockquote><span class="qts"><a class="ts" data-t="233" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=76" target="_blank" rel="noopener">P04 01:16</a></span>比如角色的沉默，往往比长篇大论有更大的张力，没有被交代清楚的过往，经常比当下的故事更有魅力，这就是经常说的字越少事越大。</blockquote><p>三条其实是同一件事的三个位置：沉默是<strong>当下</strong>的匮乏（该说的话没说），未交代的过往是<strong>过去</strong>的匮乏（该讲的事没讲），而第三条转向了语言本身：</p><blockquote><span class="qts"><a class="ts" data-t="243" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=86" target="_blank" rel="noopener">P04 01:26</a></span>雷蒙德卡佛是这条建议最忠实的践行者</blockquote><h3>2.3 形容词为什么越精准越糟</h3><blockquote><span class="qts"><a class="ts" data-t="246" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=90" target="_blank" rel="noopener">P04 01:29</a></span>同样的思路也可以用来解释形容词的滥用，对小说的危害,越是精准的形容词,越是容易掉入文字与现实的裂缝之中,反而贫瘠的普通的描写更容易激发读者的想象,最终应该是读者的想象完成了小说,而非作者的文字。</blockquote><p>这段话反驳的是一个几乎所有人都默认的写作信条：形容词越准确越好。讲者的理由和前面完全一致：精准的形容词是<strong>作者的结论</strong>，它把读者的想象空间填满了。而「贫瘠的、普通的描写」留下了缝隙，读者会用自己的经验去填——填进去的东西，他才会觉得真实。</p><p>「最终应该是读者的想象完成了小说，而非作者的文字」这句话可以当作这一整集的核心。它把作者的角色从「呈现者」改成了「提供条件的人」：你负责给出足够准确的痕迹，剩下的工作交给读者。</p><h3>2.4 匮乏的边界：不要写宏大</h3><blockquote><span class="qts"><a class="ts" data-t="264" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=108" target="_blank" rel="noopener">P04 01:47</a></span>进一步说这也是建议你放弃去书写宏大的概念和议题,小说是从狭窄出发,抵达宽阔,对生活最细微之处的观察,才能超越当下,横跨古今。</blockquote><p>这句把「匮乏」从一个技巧升级成了一种取材原则：既然文字到不了宏大，那就不要从宏大开始。从一个具体的、狭窄的东西开始写，写到足够深，它自己会通向宽阔。反过来：</p><blockquote><span class="qts"><a class="ts" data-t="276" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=120" target="_blank" rel="noopener">P04 01:59</a></span>而对宏大历史，思想的痴迷，最终只能变成小说里。</blockquote><p>对宏大议题的痴迷，最后只会变成小说里的自欺欺人。</p><p>然后他引了纳博科夫：</p><blockquote><span class="qts"><a class="ts" data-t="281" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=124" target="_blank" rel="noopener">P04 02:04</a></span>自欺欺人的呓语，纳博科夫说，风格和结构是一本书的精华，伟大的思想。</blockquote><p>风格和结构是一本书的精华，伟大的思想不过是空洞的废话。</p><p>这句引用不是装饰，它和前面的论证是同一个意思：思想是结论，风格和结构是让读者自己得出结论的方式。小说不负责提供结论。</p><p>讲者还补了一个关于纳博科夫的细节，看似闲笔，其实是在给出「怎么写」的示范：</p><blockquote><span class="qts"><a class="ts" data-t="288" href="https://www.bilibili.com/video/BV1jfLQ6UEZz?t=131" target="_blank" rel="noopener">P04 02:11</a></span>纳博科夫是一个，运用卡片写作法，在创作过程中。</blockquote><p>他用卡片写作法，在创作过程中肆意改变情节顺序。</p><p>这个细节之所以放在这里，是因为它说明「结构」是可以被主动操纵的——而结构正是让读者自己得出结论的那套装置。</p></section><section id="c3"><h2><span class="num">03</span>对话：为什么必须少写</h2><p class="lead">对话是最容易写的，也是最容易写坏的。这集给的理由不是「对话显得low」，而是两个更硬的理由：它会抢走注意力，而且它太确定了。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>对话极易吸引注意力，所以必须克制；不重要的对话用转述带过。</li><li>对话是一个「非常确定的结果」——角色说了什么就是什么，没有解释空间。</li><li>读者专注是因为困惑，不是因为被喂饱；少写对话可以保住神秘感。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="307" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=4" target="_blank" rel="noopener">P07 00:03</a></span>刚接触写作时最容易犯的错误就是写了太多对话。</blockquote><p>他给了一个来自外部的证据：</p><blockquote><span class="qts"><a class="ts" data-t="311" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=7" target="_blank" rel="noopener">P07 00:07</a></span>去小红书上看,好多人的退稿信上都提到对话体小说。其实是对话写的太多,不得不当成对话体看待。</blockquote><p>很多退稿信上提到的「对话体小说」，其实不是作者选择了这种文体，而是对话写太多，被迫成了这种样子。</p><blockquote><span class="qts"><a class="ts" data-t="319" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=15" target="_blank" rel="noopener">P07 00:15</a></span>因为对话很容易吸引读者的注意力,所以写对话要克制。</blockquote><p>「容易吸引注意力」这件事本身不是优点吗？在这一集的逻辑里不是。因为注意力是有限资源，对话把注意力吸走了，别的东西就没得用——而小说需要读者注意的，恰恰是那些没有说出口的部分。</p><blockquote><span class="qts"><a class="ts" data-t="323" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=20" target="_blank" rel="noopener">P07 00:19</a></span>一些不重要的对话用转述的方式来写就足够了,否则又会消耗读者的耐心。</blockquote><h3>3.1 对话太确定</h3><blockquote><span class="qts"><a class="ts" data-t="329" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=26" target="_blank" rel="noopener">P07 00:25</a></span>除此之外,对话在小说里是一个非常确定的结果。角色说了什么，那就是说了什么。</blockquote><p>这是这一集最锋利的一句。描写和叙述都带有视角，可以被怀疑、被重新解释；但一句引号里的台词是既定事实——它就是那么说的，读者不会去想「也许他实际想说的是别的」。所以每写一句对话，你就消耗掉一块本可以用来制造暧昧的空间。</p><blockquote><span class="qts"><a class="ts" data-t="335" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=31" target="_blank" rel="noopener">P07 00:31</a></span>少写一点对话，可以保持叙述本身的神秘感，因为光是直接把所有重要的东西，都告诉读者，是没法让读者全身心地投入小说的，读者专注地看小说是因为困惑。</blockquote><p>「因为困惑」这四个字，把前面几集串起来了：匮乏制造困惑，困惑驱动阅读，而对话会消灭困惑。所以对话越多，读者越不用动脑，也就越容易放下书。</p><blockquote><span class="qts"><a class="ts" data-t="348" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=44" target="_blank" rel="noopener">P07 00:44</a></span>要保持让读者一直在思考才行,这也是为什么一直说要多写描写,少写概括性的文字,在模糊的描述中才有思考的空间,越是看不清越想让人看清。</blockquote><h3>3.2 砍掉对话，让角色沉默</h3><blockquote><span class="qts"><a class="ts" data-t="361" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=57" target="_blank" rel="noopener">P07 00:57</a></span>从叙述的角度上,作为作者你可以做的一个决策,就是砍掉一些对话,让角色变得沉默一点。</blockquote><p>他给的例子是一个几乎每个人都写过的场景：</p><blockquote><span class="qts"><a class="ts" data-t="368" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=64" target="_blank" rel="noopener">P07 01:04</a></span>比如一个角色询问另一个角色你爱我吗的时候,最有张力的回答可能就是沉默,有点像是之前视频说到的匮乏。好的对话是人物内心的暴露。</blockquote><p>一个角色问另一个「你爱我吗」，最有张力的回答可能就是沉默。</p><p>讲者自己指出这和上一集的匮乏是同一件事：该给答案的地方没给，读者的注意力就全部压在那个空白上。而如果给了答案——无论「爱」还是「不爱」——故事就少了一种可能性。</p></section><section id="c4"><h2><span class="num">04</span>对话的真相：说话是为了掩饰</h2><p class="lead">上一章说「少写对话」，这一章说「写什么样的对话」。答案很明确：写那种一边说、一边藏的对话。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>好的对话是人物内心的暴露，但暴露的方式是「掩饰失败」，不是「坦白」。</li><li>判断一句对话值不值得写：它有没有在说一件事的同时，泄露另一件事？</li><li>对话还可以当「定格」用：放在一段情节的末尾，让整段的质感收在那一句上。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="376" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=72" target="_blank" rel="noopener">P07 01:12</a></span>好的对话是人物内心的暴露，说话是为了掩饰，但掩饰的行为，其实又暴露了他真实的想法，这样的对话才值得写。</blockquote><p>这四句是整集的枢纽，也是第一集（掩饰）和这一集（对话）的接口：对话不是用来传递信息的，是用来让人物<strong>在执行掩饰任务时失败</strong>的。</p><h3>4.1 修电路的师傅</h3><p>例子很小，但拆得很细：</p><blockquote><span class="qts"><a class="ts" data-t="386" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=82" target="_blank" rel="noopener">P07 01:22</a></span>上门修理电路的师傅突然说，这一片都是我修好的。</blockquote><p>一个上门修电路的师傅，突然说「这一片都是我修好的」。</p><p>为什么这句话可疑？</p><blockquote><span class="qts"><a class="ts" data-t="391" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=87" target="_blank" rel="noopener">P07 01:26</a></span>是因为他修的时候</blockquote><blockquote><span class="qts"><a class="ts" data-t="392" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=88" target="_blank" rel="noopener">P07 01:28</a></span>他遇到什么困难了,很难修,他要掩饰他心里没底,才特意说这种话。但他这个突然刻意的行为,其实把他的焦虑暴露给了读者。</blockquote><p>他遇到了困难，很难修，心里没底，所以特意说这种话。</p><p>讲者的结论：</p><blockquote><span class="qts"><a class="ts" data-t="398" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=94" target="_blank" rel="noopener">P07 01:33</a></span>但他这个突然刻意的行为,其实把他的焦虑暴露给了读者。</blockquote><p>这段分析展示了一个可复用的判断流程：<strong>找出那句「不必要的话」，然后问它为什么会出现。</strong>人在放松的时候说话是经济的，只说必要的；一旦有东西要藏，语言就开始溢出——多余的解释、突然的自我表扬、莫名的细节补充，都是溢出的形式。</p><div class="egbox"><div class="eg-h">例 · 一句台词的两层写法</div><p>甲：师傅修完电路，说：「这一片都是我修好的。」</p><p>乙：师傅修完电路，擦着汗说：「这一片都是我修好的。」又补了一句，「三年了，没返修过。」</p><p>乙比甲多出来的不是信息，是<strong>焦虑的浓度</strong>。第一句已经泄露了，第二句把泄露的过程也写出来了——他没忍住，又加了一句。</p></div><h3>4.2 对话作为定格</h3><blockquote><span class="qts"><a class="ts" data-t="402" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=98" target="_blank" rel="noopener">P07 01:38</a></span>还有种情况,就是把对话当成是一个定格来用,在一段情节的最后,用一句对话来收尾,那这句对话就会有着丰富的质感和意涵。</blockquote><p>例子是一段看房：</p><blockquote><span class="qts"><a class="ts" data-t="412" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=109" target="_blank" rel="noopener">P07 01:48</a></span>比如两个人去看房,仔仔细细检查了房子的各个角落,床软不软,厨房和浴室的水槽漏不漏水。</blockquote><p>这一段全是琐碎的检查动作，没有任何情绪。然后：</p><blockquote><span class="qts"><a class="ts" data-t="421" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=117" target="_blank" rel="noopener">P07 01:57</a></span>这一部分结尾的时候，其中一个角色说，我能想象到我们在这里生活的样子，读起来就很舒服。</blockquote><p>这句话之所以有效，是因为前面的所有检查动作都在问同一个问题（「这里能不能住」），而这句话给了一个不是回答的回答——它不谈条件，直接跳到了「生活」。读者会自己补上那对情侣的关系状态：他们已经在心里搬进来了。</p><p>「定格」这个说法很准确。它的作用不是推进情节，而是让前面那一段的重量落在一个点上，像电影的最后一个镜头停住。所以它的位置很重要：必须在一段的末尾，而且前面必须已经积累了足够的细节。</p><blockquote><span class="qts"><a class="ts" data-t="428" href="https://www.bilibili.com/video/BV1EhtB6CETF?t=125" target="_blank" rel="noopener">P07 02:04</a></span>除非是风格需要，否则就只在有必要写对话的时候写对话。</blockquote></section><section id="c5"><h2><span class="num">05</span>腔调：作者绷住，读者才绷不住</h2><p class="lead">到这一集，问题从「人物怎么藏」变成了「作者怎么藏」。而答案更反直觉：你越想让读者感动，你的语言越要冷。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>写可怜的场景时，不要让叙述语言也跟着可怜——语言一跟着动情，读者的动情就被代替了。</li><li>张力来自「腔调」与「内容」的差距：内容越重，腔调越要轻。</li><li>作者绷住，读者才会绷不住；这是可以被操作的，不是天赋。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="447" href="https://www.bilibili.com/video/BV1xis864Ett?t=3" target="_blank" rel="noopener">P10 00:03</a></span>对于刚开始写作的人可能会遇到的一个问题就是,明明我这里写得很感人,为什么读者不觉得感动呢?，其中一个可能原因就是你的叙述过于煽情了,当你要写一个可怜的场景或角色时,就不要让叙述的语言也跟着去刻画这种可怜。相反,越是动情的场景,越要用克制的语言去描述。</blockquote><p>这句话很容易被误解成「要写得平淡」。但讲者紧接着给了一个看似无关的例子，说明他指的不是平淡：</p><h3>5.1 2+2=4 与 2+2=50</h3><blockquote><span class="qts"><a class="ts" data-t="467" href="https://www.bilibili.com/video/BV1xis864Ett?t=23" target="_blank" rel="noopener">P10 00:23</a></span>讲一个有点无赖的例子，如果你的小说里面全是，2加2等于4这种句子。</blockquote><p>如果你的小说里全是 2 加 2 等于 4 这种句子，读者会飞快地略过去。</p><blockquote><span class="qts"><a class="ts" data-t="476" href="https://www.bilibili.com/video/BV1xis864Ett?t=32" target="_blank" rel="noopener">P10 00:32</a></span>只有读到2加2等于50，才会慢下来思考。</blockquote><p>然后他给了一个更抽象的判断：</p><blockquote><span class="qts"><a class="ts" data-t="481" href="https://www.bilibili.com/video/BV1xis864Ett?t=37" target="_blank" rel="noopener">P10 00:37</a></span>其实所有的语言，只有被错误地使用，或者被置于错误的前提下时，才能正常地发挥功能。</blockquote><p>所有的语言只有被错误地使用，或者被置于错误的前提下，才能正常地发挥功能。</p><p>这句听起来像文字游戏，但它解释了「克制」为什么有效：读者注意力的开关不是「重要」，而是「异常」。一段合乎预期的文字（2+2=4）会被自动跳过，无论它多正确、多优美；只有出现不匹配的地方，读者才会停下来。所以在最该让读者停下来的段落里，你要制造的不是更强的形容词，而是一个<strong>不匹配</strong>。</p><blockquote><span class="qts"><a class="ts" data-t="492" href="https://www.bilibili.com/video/BV1xis864Ett?t=48" target="_blank" rel="noopener">P10 00:48</a></span>说起小说,当叙述的腔调跟叙述的内容产生差距时,就会带来张力。</blockquote><p>这句话是整集的定义。腔调与内容的差距——内容很重，腔调很轻；内容很惨，语气很平常——这个落差就是张力所在。如果腔调和内容一致（内容很惨，语言也很惨），落差为零，张力也为零。</p><div class="chart"><div class="ct">张力的来源是落差 <span class="badge a">核心结构</span></div><svg viewBox="0 0 760 218" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif"><text x="14" y="24" font-size="15" font-weight="600" fill="#1a1a1a">越重的内容，越需要轻的腔调</text><text x="14" y="202" font-size="10.5" fill="#6b7280">依据 P10 01:06–01:29</text><text x="24" y="60" font-size="12" font-weight="600" fill="#2563eb">说法</text><text x="380" y="60" font-size="12" font-weight="600" fill="#059669">实际发生的事</text><rect x="24" y="63" width="300" height="28" rx="5" fill="#2563eb" fill-opacity="0.09"/><text x="34" y="82" font-size="11" fill="#1a1a1a">腔调：轻</text><rect x="24" y="103" width="300" height="28" rx="5" fill="#2563eb" fill-opacity="0.09"/><text x="34" y="122" font-size="11" fill="#1a1a1a">腔调：平</text><rect x="380" y="63" width="300" height="28" rx="5" fill="#059669" fill-opacity="0.09"/><text x="390" y="82" font-size="11" fill="#1a1a1a">内容：重</text><rect x="380" y="103" width="300" height="28" rx="5" fill="#059669" fill-opacity="0.09"/><text x="390" y="122" font-size="11" fill="#1a1a1a">内容：重</text><path d="M324 76 C352.0 76, 352.0 76, 380 76" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.5" marker-end="url(#ar4)"/><path d="M324 116 C352.0 116, 352.0 116, 380 116" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.5" marker-end="url(#ar4)"/><defs><marker id="ar4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#475569"/></marker></defs></svg></div><h3>5.2 三段递进</h3><p>讲者用三个版本说明同一件事：</p><p>第一种，一个人不停地跟你诉苦，说同事和老板怎么欺负他，说几句就问一次「我是不是很惨」。讲者的评价很直接：</p><blockquote><span class="qts"><a class="ts" data-t="500" href="https://www.bilibili.com/video/BV1xis864Ett?t=57" target="_blank" rel="noopener">P10 00:56</a></span>因为他一直缠着你聊,说他在工作时怎么被同事和老板欺负,，说几句就问你一次他是不是很惨,听起来就挺烦人的。</blockquote><p>第二种，一个人骑车摔了：</p><blockquote><span class="qts"><a class="ts" data-t="510" href="https://www.bilibili.com/video/BV1xis864Ett?t=66" target="_blank" rel="noopener">P10 01:06</a></span>但如果是一个人骑着电动车摔到地上,身上都蹭破了,，他把头埋下去，不想让路人看到他的表情，努力绷紧嗓子说。</blockquote><p>身上蹭破了，他把头埋下去，不想让路人看到表情。</p><blockquote><span class="qts"><a class="ts" data-t="519" href="https://www.bilibili.com/video/BV1xis864Ett?t=75" target="_blank" rel="noopener">P10 01:15</a></span>我没事，不用你扶我，你走，就更动人一点。</blockquote><p>差别在哪？第一个人<strong>要求</strong>你同情他，第二个人<strong>拒绝</strong>你同情他。而拒绝同情这个动作，恰恰证明了他有多需要同情。读者的情绪被这个拒绝撬开了——因为他被挡在门外，所以他想进去。</p><p>第三种，把同样的机制用在人物关系上：</p><blockquote><span class="qts"><a class="ts" data-t="525" href="https://www.bilibili.com/video/BV1xis864Ett?t=81" target="_blank" rel="noopener">P10 01:21</a></span>就比如之前看到别人写一个孩子，写了好多孩子的父母，如何无视孩子的意愿。</blockquote><p>写一个孩子，写父母如何无视他的意愿，强迫他服从决定。</p><blockquote><span class="qts"><a class="ts" data-t="533" href="https://www.bilibili.com/video/BV1xis864Ett?t=90" target="_blank" rel="noopener">P10 01:29</a></span>他的父母从来也不关心孩子的想法,不管他的意愿,这种叙述就是越写越不可怜,可以变成他的父母总是知道什么对他最好,作者绷住了,读者才会绷不住。</blockquote><p>「他的父母总是知道什么对他最好」这句话，表面上是替父母说话，实际上是整段最狠的一句——因为它把「无视」包装成了「关爱」，读者立刻明白这个孩子连被承认受害的机会都没有。这就是「腔调与内容的差距」的极致用法：作者站到了施害者的语气里。</p><blockquote><span class="qts"><a class="ts" data-t="546" href="https://www.bilibili.com/video/BV1xis864Ett?t=103" target="_blank" rel="noopener">P10 01:42</a></span>那再反过来说人物,人物也是这样,如果遇到什么事情直接就哭了,就不动人,要反过来,写人物的掩饰,越不肯哭就越动人,两个人分别说了一大堆舍不得的话,就不动人。</blockquote><p>这里他明确把「腔调」和第一集的「掩饰」接上了：不只是叙述语言要克制，人物本身也要克制。而人物的克制有一个现成的、所有人都读过的例子：</p><blockquote><span class="qts"><a class="ts" data-t="559" href="https://www.bilibili.com/video/BV1xis864Ett?t=116" target="_blank" rel="noopener">P10 01:55</a></span>装作没事人那样，其中一个还翻铁轨去买橘子了。</blockquote><p>装作没事人那样，其中一个还翻铁轨去买橘子了。</p><p>这是朱自清《背影》里的父亲。他没有说「我舍不得你」，他去买橘子了。而正是这个笨拙的、翻过铁轨的动作，让几代读者记住了他。</p><h3>5.3 最后一句</h3><blockquote><span class="qts"><a class="ts" data-t="564" href="https://www.bilibili.com/video/BV1xis864Ett?t=120" target="_blank" rel="noopener">P10 02:00</a></span>就像网上总说那种，知道自己好看的人就不好看，知道自己可怜的人就不可怜，忘记自己可怜的人，才是最招人可怜的。</blockquote><p>这五句是全片的收尾，也是这套方法最凝练的一次表述。「忘记自己可怜」不是不知道自己可怜，而是不把注意力放在这上面——这种人才会让旁观者心疼，因为他把力气用在了别处。写人物的时候，如果你能让读者看到他把力气用在了别处，你就不需要写他可怜了。</p></section><section id="c6"><h2><span class="num">06</span>收束：一条规则，四道检查</h2><p class="lead">四集合起来只有一条规则：把该说的东西扣住，把扣住的动作写足。这一节把它拆成可以逐条执行的四道检查。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>先确定要扣住什么（脆弱、激烈、真相、作者的情绪），再决定用什么动作去盖。</li><li>盖的动作必须具体、可观察，否则读者看不见缺口。</li><li>检查的标准只有一个：读者有没有参与推断。参与了，就成立；被喂饱了，就失效。</li></ul></div><h3>6.1 四道检查</h3><div class="todobox"><div class="tb-h">动手做 · 4 项</div><ol><li>人物：这个角色最怕被看出什么？他为此做了什么多余的事？——两问都答不上来，说明人物还没落地。</li><li>场景：这段最激烈的地方在哪？把它移出镜头，改写成它留下的痕迹（淤青、沉默、异常平静的语气）。</li><li>对话：这句话如果删掉，读者会损失什么？只是少了一个信息，就改成转述；损失了一层意思，才留。</li><li>腔调：这段的语言情绪和内容情绪是不是同一个方向？同向就把语言压平，让落差自己产生张力。</li></ol></div><h3>6.2 一个共同的风险</h3><p>这套方法有一个明显的副作用：容易写成「通篇克制、什么都不说」的闷小说。四集里其实都埋了防线：</p><p>第一集说「不要太执着于这个」，第七集说「除非是风格需要」，第十集说「越是动情的场景越要用克制的语言」——注意是「越……越……」，不是「一律」。这些限定词说明：克制的对象是<strong>最动情的那一处</strong>，不是全文。如果一段文字里没有任何东西被扣住，那它不是克制，是空。</p><p>换句话说，匮乏是一种<strong>结构</strong>，不是一种<strong>风格</strong>。它要求你先有一个饱满的东西，然后决定不写它；而不是一开始就没有东西。这一点在讲「讲故事」的那一集里还会以「不要写结论，写状态」的形式再出现一次。</p></section><section id="c7"><h2><span class="num">07</span>附录：校订记录与时间轴</h2><p class="lead">四集均为立绘口播 + 烧录字幕。校订以画面字幕为一手证据，语音识别仅提供时间轴与初稿。</p><h3>A. 四集的时长与位置</h3><table><thead><tr><th>分集</th><th>标题</th><th>时长</th><th>本文位置</th></tr></thead><tbody>
+<tr><td>P02</td><td>用掩饰塑造人物</td><td>2 分 33 秒</td><td>第 01 章</td></tr>
+<tr><td>P04</td><td>匮乏</td><td>2 分 20 秒</td><td>第 02 章</td></tr>
+<tr><td>P07</td><td>对话</td><td>2 分 13 秒</td><td>第 03–04 章</td></tr>
+<tr><td>P10</td><td>滥情的叙述者</td><td>2 分 15 秒</td><td>第 05 章</td></tr>
+</tbody></table><h3>B. 一处必须说明的重建</h3><p>第二集（掩饰）在 00:49 到 01:21 之间，语音识别输出了一段与内容完全无关的话（「请不吝点赞、订阅、转发、打赏……」），同时丢失了整整 30 秒的讲解。这段内容是《盗火线》那场戏的关键：男主角对出轨对象说的那句话、砸电视的动作、以及随后的小猫类比。</p><p>本文第 01 章引用的这一段，是通过对画面字幕逐帧 OCR 重建的——原片字幕完整保留了这段讲述。这是这批素材里最严重的一次识别失败：它不仅漏内容，还生成了看起来像正文的伪造文本。如果只依赖语音识别，这一集最有价值的部分会整段消失。</p><h3>C. 其他主要修正</h3><table><thead><tr><th>类型</th><th>识别结果</th><th>实际原文</th><th>位置</th></tr></thead><tbody>
+<tr><td>核心术语（5 处）</td><td>演示</td><td>掩饰</td><td>P02 全篇</td></tr>
+<tr><td>台词错认</td><td>你可以给我</td><td>你可以跟我的老婆发生那种关系</td><td>P02 00:49</td></tr>
+<tr><td>幻觉文本</td><td>请不吝点赞、订阅、转发……</td><td>（原片无此内容）</td><td>P02 00:50 / P06 02:00</td></tr>
+<tr><td>同音词</td><td>愚轻</td><td>淤青</td><td>P04 00:35</td></tr>
+<tr><td>漏半句</td><td>有时能调动其远超任何</td><td>有时能调动起远超任何激烈场景的汹涌力量</td><td>P04 00:44</td></tr>
+<tr><td>人名</td><td>纳伯克夫</td><td>纳博科夫</td><td>P04 02:04</td></tr>
+<tr><td>用词</td><td>自欺欺人的抑郁</td><td>自欺欺人的呓语</td><td>P04 02:03</td></tr>
+<tr><td>文体名</td><td>对话题小说</td><td>对话体小说</td><td>P07 00:07</td></tr>
+<tr><td>漏字</td><td>你爱我们的时候</td><td>你爱我吗的时候</td><td>P07 01:04</td></tr>
+</tbody></table><h3>D. 校订方法与局限</h3><p>四集都有完整的烧录字幕，因此几乎所有修正都能在画面上逐字复核。少数几处字幕 OCR 本身有噪音（例如把「掷地有声」识别成「质地有声」），这一类由上下文判断，并在正文中避免引用。</p><p>局限有二：其一，第一集引用的《盗火线》台词是字幕原文，未与影片英文字幕逐句对照；其二，讲者提到「诺兰最喜欢的电影之一」这一说法未做外部核实，正文只作为讲者的表述转述，不作为事实断言。</p></section></main></div><footer>依据 B 站《写作入门教程》掩饰、匮乏、对话、滥情的叙述者四集整理 · 引文均可通过时间戳回溯原片</footer><div id="lb"><img id="lbi" src=""><div class="cap" id="lbc"></div></div><script>const secs=[...document.querySelectorAll('main h2,main h3')];
+const links=[...document.querySelectorAll('nav a')];
+const byId={};secs.forEach(s=>{if(s.id)byId[s.id]=s});
+function spy(){
+  let cur=null;
+  for(const s of secs){const r=s.getBoundingClientRect();
+    if(r.top<140&&r.bottom>140){cur=s;break}}
+  if(!cur&&secs.length)cur=secs[0];
+  links.forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')==='#'+cur.id));
+}
+addEventListener('scroll',spy,{passive:true});spy();
+
+const p=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+document.querySelectorAll('[data-t]').forEach(e=>{
+  e.addEventListener('click',ev=>{
+    const t=parseFloat(e.dataset.t);
+    let best=null,bd=1e9;
+    document.querySelectorAll('.seg').forEach(s=>{
+      const st=parseFloat(s.dataset.start);
+      const d=Math.abs(st-t);
+      if(d<bd){bd=d;best=s}
+    });
+    if(best&&bd<25){ev.preventDefault();best.scrollIntoView({behavior:'smooth',block:'center'});
+      best.style.background='var(--blueL)';setTimeout(()=>best.style.background='',1400);}
+  });
+});
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),
+      lbc=document.getElementById('lbc');
+document.querySelectorAll('figure img').forEach(im=>{
+  im.addEventListener('click',()=>{
+    lbi.src=im.src;lbc.textContent=im.dataset.cap||'';
+    lb.classList.add('on');document.body.style.overflow='hidden';});
+});
+lb.addEventListener('click',()=>{lb.classList.remove('on');document.body.style.overflow=''});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');document.body.style.overflow=''}});
+</script></body></html>

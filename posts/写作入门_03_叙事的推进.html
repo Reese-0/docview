@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>叙事的推进：口吻、信息、节奏与逻辑</title><style>:root{
+  --fg:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --blue:#2563eb; --blueL:#eff6ff; --blueB:#bfdbfe;
+  --amber:#b45309; --amberL:#fffbeb; --amberB:#fcd34d;
+  --green:#059669; --greenL:#ecfdf5;
+  --sidebar:290px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;
+  font-size:17px;line-height:1.9;letter-spacing:.02em;}
+@media (prefers-color-scheme:dark){
+  :root{--fg:#e5e7eb;--muted:#9ca3af;--line:#374151;--bg:#111827;--soft:#1f2937;
+    --blueL:#1e3a5f;--blueB:#1e40af;--amberL:#451a03;--amberB:#92400e;--greenL:#022c22}
+  a{color:#60a5fa}
+}
+
+/* 顶部进度条 */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));
+  width:0;z-index:100;transition:width .1s}
+
+/* 封面 */
+header{padding:56px 40px 34px;border-bottom:1px solid var(--line);max-width:1100px;margin:0 auto}
+h1{font-size:31px;line-height:1.4;margin:0 0 6px;font-weight:700;letter-spacing:.01em}
+.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:20px;
+  padding:3px 13px;font-size:12.5px;color:var(--muted);font-family:"Noto Sans CJK SC",sans-serif}
+.chip b{color:var(--fg);font-weight:600}
+.notice{background:var(--amberL);border:1px solid var(--amberB);border-left:4px solid var(--amber);
+  border-radius:6px;padding:14px 18px;font-size:13.5px;line-height:1.75;margin-top:8px;
+  font-family:"Noto Sans CJK SC",sans-serif}
+.notice b{color:var(--amber)}
+
+/* 布局 */
+.wrap{display:flex;gap:44px;max-width:1100px;margin:0 auto;padding:0 40px 100px}
+nav{width:var(--sidebar);flex-shrink:0;position:sticky;top:22px;align-self:flex-start;
+  max-height:calc(100vh - 44px);overflow-y:auto;font-family:"Noto Sans CJK SC",sans-serif}
+nav .nt{font-size:12px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.1em;margin-bottom:10px;font-weight:600}
+nav a{display:block;padding:5px 11px;color:var(--muted);text-decoration:none;
+  font-size:13.5px;border-left:2px solid transparent;border-radius:0 4px 4px 0;
+  transition:.15s;line-height:1.6}
+nav a:hover{color:var(--fg);background:var(--soft)}
+nav a.on{color:var(--blue);border-left-color:var(--blue);background:var(--blueL);font-weight:600}
+nav a .tt{color:var(--muted);font-size:11.5px;margin-left:5px;font-weight:400}
+main{flex:1;min-width:0;max-width:720px}
+
+h2{font-size:24px;margin:52px 0 16px;padding-bottom:9px;border-bottom:2px solid var(--line);
+  font-weight:700;scroll-margin-top:20px}
+h2:first-of-type{margin-top:32px}
+h3{font-size:19px;margin:34px 0 11px;font-weight:650;scroll-margin-top:20px;line-height:1.5}
+h4{font-size:16.5px;margin:24px 0 8px;font-weight:650;color:var(--fg)}
+p{margin:0 0 15px}
+a{color:var(--blue)}
+ul,ol{margin:0 0 15px;padding-left:23px}
+li{margin-bottom:6px}
+strong{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:3px;
+  padding:1px 5px;font-size:.87em;font-family:"Noto Sans Mono CJK SC",monospace}
+
+/* 原话块 */
+blockquote,blockquote.quote{background:var(--blueL);border-left:3px solid var(--blue);
+  padding:13px 18px;margin:15px 0;border-radius:0 6px 6px 0;
+  font-size:16px;line-height:1.85;position:relative}
+blockquote:before,blockquote.quote:before{content:"原话";position:absolute;top:-9px;left:13px;
+  background:var(--blue);color:#fff;font-size:10.5px;padding:1px 8px;border-radius:3px;
+  font-family:"Noto Sans CJK SC",sans-serif;font-weight:600;letter-spacing:.06em}
+blockquote .ts,blockquote.quote .ts{display:inline-block;margin-left:9px;font-size:12px;
+  color:var(--blue);text-decoration:none;font-family:"Noto Sans CJK SC",sans-serif;
+  background:rgba(255,255,255,.6);padding:1px 7px;border-radius:3px;font-weight:600}
+blockquote .ts:hover,blockquote.quote .ts:hover{background:#fff;text-decoration:underline}
+blockquote .qn{font-size:12px;color:var(--muted);margin-top:7px;
+  font-family:"Noto Sans CJK SC",sans-serif;line-height:1.6}
+blockquote .qts{margin-right:2px}
+
+/* 推断块 */
+.infer{background:var(--amberL);border:1px dashed var(--amberB);
+  border-left:3px solid var(--amber);padding:12px 17px;margin:14px 0;
+  border-radius:0 6px 6px 0;font-size:15.5px;line-height:1.8}
+.infer:before{content:"整理者推断";display:block;font-size:10.5px;color:var(--amber);
+  font-family:"Noto Sans CJK SC",sans-serif;font-weight:700;letter-spacing:.06em;
+  margin-bottom:4px}
+
+/* 低置信 */
+.lc{background:var(--soft);border-bottom:1px dashed var(--muted);
+  color:var(--muted);font-size:14.5px;padding:1px 3px}
+.lc:after{content:" [转写置信度低·待核]";font-size:11.5px;color:var(--amber);
+  font-family:"Noto Sans CJK SC",sans-serif}
+
+/* 截图 */
+figure{margin:20px 0;background:var(--soft);border:1px solid var(--line);
+  border-radius:9px;overflow:hidden}
+figure img{width:100%;display:block;cursor:zoom-in}
+figcaption{padding:9px 14px;font-size:12.5px;color:var(--muted);
+  font-family:"Noto Sans CJK SC",sans-serif;line-height:1.7}
+figure .why{margin:0;padding:0 14px 13px;font-size:12.5px;color:var(--muted);
+  font-family:"Noto Sans CJK SC",sans-serif;line-height:1.7}
+figcaption .t{color:var(--blue);font-weight:600;margin-right:7px}
+figcaption .ot{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);
+  color:var(--fg);opacity:.85;font-size:12px;max-height:66px;overflow:hidden}
+
+/* 图表 */
+.chart{margin:24px 0;padding:18px 16px;background:var(--soft);
+  border:1px solid var(--line);border-radius:9px}
+.chart .ct{font-size:15px;font-weight:650;margin-bottom:4px}
+.chart .cs{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.7}
+.chart svg{display:block;width:100%;height:auto}
+.badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:3px;
+  font-family:"Noto Sans CJK SC",sans-serif;font-weight:700;margin-right:6px;
+  vertical-align:2px;letter-spacing:.04em}
+.badge.a{background:var(--greenL);color:var(--green);border:1px solid var(--green)}
+.badge.b{background:var(--blueL);color:var(--blue);border:1px solid var(--blue)}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;
+  font-family:"Noto Sans CJK SC",sans-serif}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;
+  vertical-align:top;line-height:1.7}
+th{background:var(--soft);font-weight:650;white-space:nowrap}
+td.ts{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--blue);
+  font-weight:600;cursor:pointer}
+tr:hover td{background:var(--soft)}
+/* 表格辅助类 */
+td.num,th.num{white-space:nowrap;font-variant-numeric:tabular-nums;
+  font-family:"Noto Sans CJK SC",sans-serif;color:var(--muted)}
+td.raw{color:var(--amber);font-family:"Noto Sans CJK SC",sans-serif}
+td.dim,th.dim{color:var(--muted);font-size:13px}
+td.mk{white-space:nowrap;font-weight:650;font-size:13.5px}
+table.shotidx td:nth-child(3){font-weight:600}
+/* 置信度标签 */
+.conf{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:10px;
+  font-weight:650;white-space:nowrap;line-height:1.8}
+.conf.c-ok{background:var(--greenL);color:var(--green);border:1px solid var(--green)}
+.conf.c-mid{background:var(--blueL);color:var(--blue);border:1px solid var(--blue)}
+.conf.c-low{background:var(--amberL);color:var(--amber);border:1px solid var(--amber)}
+
+
+/* ===== 知识手册组件 ===== */
+.howto{margin:20px 0;padding:16px 18px;background:var(--soft);
+  border:1px solid var(--line);border-radius:9px}
+.howto .ht-h{font-size:13px;font-weight:700;color:var(--blue);
+  letter-spacing:.06em;margin-bottom:10px}
+.howto .ht-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.howto .ht-i{background:var(--bg);border:1px solid var(--line);
+  border-radius:7px;padding:11px 13px;font-size:13.5px;line-height:1.75}
+.howto .ht-i b{display:block;color:var(--fg);margin-bottom:4px;font-size:14px}
+.howto .ht-i p{margin:0;color:var(--muted)}
+
+/* 速读框 */
+.keybox{margin:16px 0 22px;padding:14px 18px;background:var(--blueL);
+  border:1px solid var(--blue);border-left:4px solid var(--blue);border-radius:8px}
+.keybox .kb-h{font-size:11.5px;font-weight:700;color:var(--blue);
+  letter-spacing:.1em;margin-bottom:9px}
+.keybox ul{margin:0;padding-left:19px}
+.keybox li{margin:5px 0;line-height:1.78;font-size:14.5px}
+
+/* 动手做 */
+.todobox{margin:18px 0 24px;padding:14px 18px;background:var(--greenL);
+  border:1px solid var(--green);border-left:4px solid var(--green);border-radius:8px}
+.todobox .tb-h{font-size:11.5px;font-weight:700;color:var(--green);
+  letter-spacing:.1em;margin-bottom:9px}
+.todobox ol{margin:0;padding-left:20px}
+.todobox li{margin:6px 0;line-height:1.78;font-size:14.5px}
+
+/* 例题框 */
+.egbox{margin:18px 0;padding:13px 18px;background:var(--amberL);
+  border:1px dashed var(--amberB);border-radius:8px}
+.egbox .eg-h{font-size:11.5px;font-weight:700;color:var(--amber);
+  letter-spacing:.08em;margin-bottom:8px}
+.egbox p{margin:0 0 8px;line-height:1.8;font-size:14.5px}
+.egbox p:last-child{margin-bottom:0}
+.egbox b{color:var(--fg)}
+
+/* 方法总表 */
+.methodtbl{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.methodtbl th,.methodtbl td{border:1px solid var(--line);
+  padding:10px 12px;text-align:left;vertical-align:top;line-height:1.72}
+.methodtbl th{background:var(--soft);font-weight:650;white-space:nowrap}
+.methodtbl td.step{white-space:nowrap;font-weight:650;color:var(--blue);
+  font-variant-numeric:tabular-nums}
+.methodtbl tr:hover td{background:var(--soft)}
+.methodtbl code{background:var(--soft);padding:1px 5px;border-radius:3px;
+  font-size:13px;font-family:ui-monospace,monospace}
+
+
+/* 体例图例 */
+.lgd{display:inline-block;font-size:11.5px;font-weight:650;padding:1px 8px;
+  border-radius:3px;margin:0 3px;white-space:nowrap}
+.lgd.k{background:var(--blueL);color:var(--blue);border:1px solid var(--blue)}
+.lgd.e{background:var(--amberL);color:var(--amber);border:1px dashed var(--amberB)}
+.lgd.d{background:var(--greenL);color:var(--green);border:1px solid var(--green)}
+h3.h3s{margin-top:30px}
+.chart .lvl{display:block;margin-top:4px;font-size:12px;font-weight:500;
+  color:var(--muted);letter-spacing:0}
+
+/* 折叠 */
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0;
+  background:var(--soft);overflow:hidden}
+summary{padding:12px 17px;cursor:pointer;font-weight:650;font-size:15px;
+  font-family:"Noto Sans CJK SC",sans-serif;list-style:none}
+summary:before{content:"▸ ";color:var(--blue)}
+details[open] summary:before{content:"▾ "}
+summary:hover{background:var(--blueL)}
+.dbody{padding:4px 17px 15px;font-size:14.5px;line-height:1.9}
+.dbody .ln{padding:5px 0;border-bottom:1px dotted var(--line);display:flex;gap:11px}
+.dbody .ln:last-child{border:0}
+.dbody .lt{flex-shrink:0;color:var(--blue);font-size:12px;font-weight:600;
+  font-variant-numeric:tabular-nums;padding-top:3px;width:62px;
+  font-family:"Noto Sans Mono CJK SC",monospace}
+
+.seg{border-left:2px solid var(--line);padding-left:15px;margin:13px 0;scroll-margin-top:20px}
+.seg .sh{font-size:12px;color:var(--muted);font-family:"Noto Sans CJK SC",sans-serif;
+  margin-bottom:3px}
+.seg .sb{font-size:15.5px;line-height:1.85}
+
+/* 灯箱 */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:200;
+  align-items:center;justify-content:center;cursor:zoom-out;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94%;max-height:92%;border-radius:6px}
+#lb .cap{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  color:#fff;font-size:13.5px;background:rgba(0,0,0,.65);padding:8px 17px;
+  border-radius:6px;max-width:80%;text-align:center;line-height:1.7}
+
+footer{border-top:1px solid var(--line);padding:28px 40px 60px;max-width:1100px;
+  margin:0 auto;color:var(--muted);font-size:12.5px;
+  font-family:"Noto Sans CJK SC",sans-serif;line-height:1.9}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;gap:0;padding:0 22px 70px}
+  nav{position:static;width:100%;max-height:none;margin-bottom:26px;
+    border-bottom:1px solid var(--line);padding-bottom:16px}
+  header{padding:36px 22px 26px}
+  h1{font-size:25px}
+  body{font-size:16px}
+}
+@media print{
+  nav,#prog,#lb{display:none!important}
+  body{font-size:11pt}
+  details{border:0}
+  details .dbody{display:block!important}
+  h2{page-break-after:avoid}
+  figure{page-break-inside:avoid}
+}
+/* ---- 打印友好：导出 PDF 时隐藏交互件 ---- */
+@media print{
+  nav,#prog,#lb{display:none!important}
+  .wrap{display:block;padding:0}
+  body{font-size:11pt}
+  .chart,.keybox,.todobox,.egbox,.tw{break-inside:avoid}
+}
+
+</style><script>const URL="https://www.bilibili.com/video/BV12NjD6fEhk";</script></head><body><div id="prog"></div><header><a class="kbback" href="../index.html" title="返回知识库"><span class="ar">←</span>返回我的知识库</a><h1>叙事的推进：口吻、信息、节奏与逻辑</h1><div class="sub">B 站《写作入门教程》四集合订 · 叙述者站在哪里，故事就从哪里开始</div><div class="meta"><span class="chip">原始时长 <b>10 分 10 秒</b></span><span class="chip">转写 <b>193 段 / 3170 字</b></span><span class="chip">画面 <b>立绘口播 · 烧录字幕</b></span><span class="chip">校订 <b>见附录 B</b></span></div><div class="notice"><b>方法说明与局限</b><br>四集为立绘口播视频，画面无板书，底部有烧录字幕。校订采用双来源互证：语音识别提供时间轴与初稿，画面字幕逐段 OCR 作为一手证据，冲突时以字幕为准。本批素材中语音识别两次在段落末尾生成与内容无关的引导语（「请不吝点赞……」），对应段落已用字幕重建，详见附录 C。正文所有引文均带时间戳，可跳回原片核对。</div></header><div class="wrap"><nav><div class="nt">目录</div><a href="#c0">00 总纲<span class="tt">叙述者站在哪里</span></a><a href="#c1">01 口吻<span class="tt">正在发生，而不是已经发生</span></a><a href="#c2">02 信息<span class="tt">三种做法，一种最差</span></a><a href="#c3">03 节奏·句子<span class="tt">长短与句式</span></a><a href="#c4">04 节奏·叙述<span class="tt">详略与顺序</span></a><a href="#c5">05 节奏·情节<span class="tt">两种推进方式</span></a><a href="#c6">06 逻辑<span class="tt">不需要讲清楚</span></a><a href="#c7">07 收束<span class="tt">四个旋钮一起调</span></a><a href="#c8">附录<span class="tt">校订记录与时间轴</span></a></nav><main><section id="c0"><h2><span class="num">00</span>总纲：叙述者站在哪里</h2><p class="lead">这四集看起来最不相关：一集讲怎么开始讲故事，一集讲怎么交代背景，一集讲节奏，一集讲逻辑。但它们处理的是同一个位置问题——<strong>叙述者站得离故事有多近</strong>。站得太远，他就成了旁白，替人物下结论；站进去，故事才开始「正在发生」；而节奏和逻辑，都是这个位置调好之后自然长出来的东西。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>用「已经发生」的口吻写，故事就是报告；用「正在发生」的口吻写，故事才是现场。</li><li>交代信息最低效的方式是让两个配角互相说；最高效的方式是进一个视角，或者干脆不说。</li><li>节奏分三层：句子的长短、叙述的详略、情节的推进方式，三层的调节手段完全不同。</li></ul></div><p>这四集的顺序不是随意的。第一集确定口吻（时间站在哪一边），第二集处理背景信息（什么时候需要交代，什么时候不交代），第三集处理速度（一段文字推进多快），第四集处理因果（要不要解释「为什么」）。四件事都做完，一个叙述者才算站稳。</p><div class="chart"><div class="ct">叙述者的四个调节旋钮 <span class="badge a">核心结构</span></div><svg viewBox="0 0 440 412" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:520px;display:block;margin:0 auto" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif"><text x="16" y="24" font-size="15" font-weight="600" fill="#1a1a1a">自下而上：先定口吻，再谈其他</text><text x="16" y="42" font-size="11" fill="#6b7280">口吻不对，后面三个旋钮怎么调都像在解说</text><rect x="40" y="290" width="300.0" height="66" rx="7" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="1.3"/><text x="58" y="314" font-size="13" font-weight="600" fill="#1a1a1a">口吻：正在发生</text><text x="58" y="333" font-size="11" fill="#1a1a1a" fill-opacity="0.78">写某一天、某个动作，不写「他通常怎样」</text><text x="58" y="349" font-size="10.5" fill="#2563eb" font-weight="600">→ 把读者放进现场</text><path d="M190 288 L190 278" stroke="#6b7280" stroke-width="1.4" marker-end="url(#ar2)"/><rect x="66" y="212" width="284.4" height="66" rx="7" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="1.3"/><text x="84" y="236" font-size="13" font-weight="600" fill="#1a1a1a">信息：进视角或不给</text><text x="84" y="255" font-size="11" fill="#1a1a1a" fill-opacity="0.78">用警方视角直接讲，或让行为自己说话</text><text x="84" y="271" font-size="10.5" fill="#7c3aed" font-weight="600">→ 避免旁白腔</text><path d="M208 210 L208 200" stroke="#6b7280" stroke-width="1.4" marker-end="url(#ar2)"/><rect x="92" y="134" width="268.8" height="66" rx="7" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1.3"/><text x="110" y="158" font-size="13" font-weight="600" fill="#1a1a1a">速度：详略与切换</text><text x="110" y="177" font-size="11" fill="#1a1a1a" fill-opacity="0.78">重要的多写，换对象显得快</text><text x="110" y="193" font-size="10.5" fill="#059669" font-weight="600">→ 控制读者的呼吸</text><path d="M226 132 L226 122" stroke="#6b7280" stroke-width="1.4" marker-end="url(#ar2)"/><rect x="118" y="56" width="253.2" height="66" rx="7" fill="#d97706" fill-opacity="0.10" stroke="#d97706" stroke-width="1.3"/><text x="136" y="80" font-size="13" font-weight="600" fill="#1a1a1a">因果：用氛围代替解释</text><text x="136" y="99" font-size="11" fill="#1a1a1a" fill-opacity="0.78">不编理由，只写那天下午的所有异常</text><text x="136" y="115" font-size="10.5" fill="#d97706" font-weight="600">→ 让奇怪的行为变得可接受</text><defs><marker id="ar2" markerWidth="7" markerHeight="7" refX="3.5" refY="3" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#6b7280"/></marker></defs><text x="16" y="398" font-size="10.5" fill="#6b7280">依据 P05 00:02 / P06 00:55 / P08 01:00 / P09 01:25</text></svg></div></section><section id="c1"><h2><span class="num">01</span>正在发生的口吻</h2><p class="lead">这一集只讲一个问题：你的句子是在「报告一件已经发生的事」，还是在「让一件事正在发生」。两者的差别不在时态，而在叙述者站的位置。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>「他变得颓废，每天泡在酒吧里」是结论，不是描写；读者读完只知道作者的判断。</li><li>一旦作者先于读者下了结论，被塑造的就不是角色，而是这个下结论的叙述者。</li><li>改写的方向：把「他平时怎样」换成「某一天他怎样」。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="2" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=2" target="_blank" rel="noopener">P05 00:02</a></span>当开始写小说的时候很容易出的一个问题就是总是在用一种已经发生过的口吻去写,而不是用正在发生的口吻去写。</blockquote><p>他给的例子几乎每个人都写过：</p><blockquote><span class="qts"><a class="ts" data-t="11" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=11" target="_blank" rel="noopener">P05 00:10</a></span>就比如之前看到有人写一个人变得颓废,然后每天泡在酒吧里,在他的小说里作者写的是他变得颓废,每天泡在酒吧里,然后就转头去写别的了。</blockquote><p>问题在哪？讲者用三个追问点出来：</p><blockquote><span class="qts"><a class="ts" data-t="22" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=22" target="_blank" rel="noopener">P05 00:22</a></span>那什么叫颓废呢?具体是怎么颓废的?泡在酒吧里又是怎么泡?，作者在读者之前，就给角色下了结论，那就不是在写角色，而是在写作者的看法，或者是作者对故事的评价。</blockquote><p>这个诊断很狠，但它紧接着引出了一个更狠的推论：</p><blockquote><span class="qts"><a class="ts" data-t="35" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=35" target="_blank" rel="noopener">P05 00:34</a></span>这其实是在间接地，塑造故事的叙述者。</blockquote><p>也就是说，「他变得颓废」这句话并没有浪费——它塑造了一个人，只不过塑造的是那个站在旁边评价他的人。如果这个评价者本身是你想要的角色（比如一个刻薄的、自认看透一切的叙述者），那这句话是对的；如果你想要的是那个颓废的人，那这句话就写偏了。</p><h3>1.1 两个正面例子</h3><blockquote><span class="qts"><a class="ts" data-t="40" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=40" target="_blank" rel="noopener">P05 00:39</a></span>积极的例子，就比如第一人称的小说，麦田里的守望者，主角霍尔顿，一直在用非常消极的视角，讲述周围发生的事，这是对霍尔顿自己的塑造。</blockquote><p>这个例子的关键在于：霍尔顿的消极视角<strong>就是</strong>他这个人。所以叙述者的评价不是干扰，是内容。第一人称小说天然具备这个便利——叙述者的偏见和角色的性格是同一件事。</p><blockquote><span class="qts"><a class="ts" data-t="51" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=51" target="_blank" rel="noopener">P05 00:51</a></span>再比如第三人称小说《普宁》里面,叙述者对主角普宁有点讥讽的态度,也是对于这个故事的叙述者的塑造。由这样一个刻薄的人来讲普宁的故事就很有趣。</blockquote><p>第三人称也能做到，但难度更高：你必须让那个「讥讽的态度」稳定地贯穿全文，读者才会意识到这是一个角色，而不是作者偶尔的失手。纳博科夫的《普宁》之所以成立，是因为那个刻薄的叙述者从头到尾都在，而且他的刻薄本身构成了小说的趣味。</p><h3>1.2 从「结论」到「状态」</h3><blockquote><span class="qts"><a class="ts" data-t="63" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=63" target="_blank" rel="noopener">P05 01:03</a></span>回到刚才的话题,他变得颓废这种写法,是在阐明叙述者的观点,要想塑造一个角色作者还是要去写他的状态具体是怎么样的。</blockquote><p>接下来是一串非常具体的追问，可以当成改写练习的模板：</p><blockquote><span class="qts"><a class="ts" data-t="73" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=73" target="_blank" rel="noopener">P05 01:12</a></span>他在酒吧里是什么坐姿,表情是笑还是愁眉苦脸。他跟酒保，跟酒吧的其他客人，是怎么说话的，对于一个，每天来酒吧消费的人来说，更要写他是怎么付钱的，赊账吗，还是一掷千金。</blockquote><p>注意最后两问：「钱是哪来的呢」。这一问已经超出了描写，进入了情节——因为一个每天泡酒吧的人的支付方式，直接指向他的生活来源，而生活来源就是故事。所以好的状态描写从来不只是氛围，它自带线索。</p><div class="egbox"><div class="eg-h">例 · 同一段的两种写法</div><p>甲：他变得颓废，每天泡在酒吧里。</p><p>乙：他坐在吧台最靠里的位置，背对着门，一条腿搭在高脚凳的横档上，另一条垂着。酒保不用问就给他倒了半杯。他喝到第三杯的时候开始跟旁边的人说话，说的是同一件事，说了两遍。结账的时候他掏出一沓现金，抽了一张，没要找零。</p><p>乙里没有「颓废」两个字，但读者会自己说出来。而且乙多给了一样东西：那沓现金。</p></div><h3>1.3 写某一天，不写平时</h3><blockquote><span class="qts"><a class="ts" data-t="88" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=88" target="_blank" rel="noopener">P05 01:28</a></span>可以更进一步，不要写他平时是什么样子，而是写某一天，某个特定的一天，这个角色在酒吧里，是怎么度过的，不要写他平时会怎么样,而是写今天他怎么了。</blockquote><p>这句话是这一集最重要的操作指令。理由在后面：</p><blockquote><span class="qts"><a class="ts" data-t="116" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=116" target="_blank" rel="noopener">P05 01:55</a></span>第二种是不是明显让人更期待后面的发展，除非是推理小说用的特殊的语境，否则大部分时候都建议采取第二种，更具体的直接描写当下的写法来写，只有在写一个当下的时候，才会让读者紧张，感觉即将有什么事情要发生了。</blockquote><p>「某个特定的一天」之所以产生紧张感，是因为它有边界——它开始于某个时刻，也将结束于某个时刻，而在结束之前可能发生任何事。而「通常状态」没有边界，它永远在继续，所以什么都不会发生。</p><blockquote><span class="qts"><a class="ts" data-t="134" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=134" target="_blank" rel="noopener">P05 02:13</a></span>去写一个通常状态，那就是在交代信息，读者当然看得不会很投入了，具体的情景才是故事。</blockquote><h3>1.4 那个红酒的例子</h3><p>讲者给了一组对照，用来说明「平时」和「某一天」的差别：</p><blockquote><span class="qts"><a class="ts" data-t="100" href="https://www.bilibili.com/video/BV12NjD6fEhk?t=100" target="_blank" rel="noopener">P05 01:40</a></span>比如换一个在书房喝酒的例子,每天下午他会去书房喝一杯俄国产的红酒,可以变成下午他走到书房给自己倒了一杯酒,俄国的红酒,一位朋友送给他的,最近几个月他每天都要喝。</blockquote><p>第一种是概括（每天下午、一杯、俄国红酒），第二种是现场（他走到书房、给自己倒、一位朋友送的、最近几个月每天都要喝）。信息量几乎一样，但第二种多了三样东西：<strong>动作的顺序、物品的来源、时间的长度</strong>。这三样让读者相信这件事真的发生过，而不只是被统计过。</p></section><section id="c2"><h2><span class="num">02</span>交代信息：三种做法，一种最差</h2><p class="lead">「不要在对话里硬塞背景」是一句流传很广的建议，但它经常被误用成「所有背景都必须塞进对话」。这一集把三种做法排了个序。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>让两个配角互相说主角的事，是最差的交代方式——他们没有理由聊这个话题。</li><li>次优解：进一个具体视角，直接讲，讲得有意思。第一人称更方便，可以掺着回忆。</li><li>最优解：不交代。把角色的习惯和行为写足，读者自己会拼出来。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="155" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=3" target="_blank" rel="noopener">P06 00:03</a></span>有一个广为流传的说法是,最好不要直接讲述这些信息,而是要在角色的交谈中自然地呈现出来。这里的关键是得自然,是在不破坏故事的真实性和戏剧性的前提下。如果还能交代信息,那当然再好不过了。不过不要太执着于这个。</blockquote><h3>2.1 最差的做法</h3><blockquote><span class="qts"><a class="ts" data-t="172" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=20" target="_blank" rel="noopener">P06 00:19</a></span>常见的错误示范,就比如为了交代一个角色的现状,就让两个配角开始闲聊这个角色发生了什么。</blockquote><p>他举了一个很刻意的台词，甚至拿自己的教程开玩笑：</p><blockquote><span class="qts"><a class="ts" data-t="179" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=27" target="_blank" rel="noopener">P06 00:26</a></span>一个人跟另一个人说，你听说谁是谁的事了，或者有些更糟糕的，就直接让角色说，可是滴答森林的写作教程，是讲得最好懂的，你为什么不想看呢，就很奇怪啊。</blockquote><p>为什么不自然，讲者给了两条非常具体的判断：</p><blockquote><span class="qts"><a class="ts" data-t="191" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=39" target="_blank" rel="noopener">P06 00:39</a></span>他们根本没有理由，想到这个话题，或者没有理由，去解释一个常识，就像你不会说。</blockquote><p>两条判断可以当成检查表：<strong>这个人为什么会在此刻提起这件事？他为什么要向对方解释对方已经知道的事？</strong>两个问题有一个答不上来，这段对话就是作者在借人物的嘴说话。</p><blockquote><span class="qts"><a class="ts" data-t="199" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=47" target="_blank" rel="noopener">P06 00:46</a></span>就是纯粹没话找话,而且很容易写得非常刻意,最重要的是为了使用这个形式,作者还写了十倍于所交代信息的无聊情节。</blockquote><p>最后半句是最实际的损失计算：为了把一条信息塞进对话，你付出的是十倍篇幅的废话。这笔账很容易算错，因为写的时候只觉得「多写两句更自然」，读的时候才发现整章都在原地踏步。</p><h3>2.2 次优解：进视角，直接讲</h3><blockquote><span class="qts"><a class="ts" data-t="208" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=56" target="_blank" rel="noopener">P06 00:55</a></span>那这种时候就不如直接讲出来了,直接讲也可以讲得很有意思,建议是你可以进入到某一个具体的视角去叙述,，比如最常见的就是一场案件过后,用警方的视角把后续交代完,或者用警方的视角讲解现场的痕迹。</blockquote><p>这个方案的关键词是「具体的视角」。不是「作者告诉读者」，而是「某个有立场的人告诉读者」——警方有警方的关注点（痕迹、时间线、嫌疑人），所以他的讲述自带筛选，而筛选就是趣味。</p><blockquote><span class="qts"><a class="ts" data-t="224" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=72" target="_blank" rel="noopener">P06 01:12</a></span>如果是在第一人称小说里，那更方便，可以让角色掺着回忆，把信息说明白。</blockquote><p>第一人称的便利在于：回忆本身就是这个角色的行为，他选择回忆什么、漏掉什么、怎么评价，全都在塑造他。同一段背景，从不同的人嘴里讲出来，就是不同的故事。</p><h3>2.3 最优解：不交代</h3><blockquote><span class="qts"><a class="ts" data-t="230" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=78" target="_blank" rel="noopener">P06 01:18</a></span>另外一个交代信息的思路，其实就是不交代，很多事情不用交代的那么清楚，读者也能猜到，或者有些时候故意不说清楚，反而增添了猜的趣味。</blockquote><p>例子是一个后启示录设定：</p><blockquote><span class="qts"><a class="ts" data-t="242" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=90" target="_blank" rel="noopener">P06 01:29</a></span>比如后启示录世界观里，一头变异海豹,那就叫它海豹就可以了。</blockquote><p>这个例子很妙，因为它用的是<strong>命名</strong>而不是<strong>解释</strong>。你叫它「海豹」，读者就知道这是个变异了的世界；如果你叫它「辐射变异型海洋哺乳动物」，读者就知道作者要开始解释了。命名的分寸，本身就是世界观的交代。</p><blockquote><span class="qts"><a class="ts" data-t="253" href="https://www.bilibili.com/video/BV1FVTp6EEbH?t=101" target="_blank" rel="noopener">P06 01:40</a></span>大多数时候只要写好角色的习惯和行为就完全足够了,比如你去写两个角色的一些亲密行为,读者很容易就能猜到他们可能是情侣。更细节一点的,写两个人在一起时,他们的眼睛是如何运动的,手的姿势,靠在一起吗,还是有一段距离,他们紧张吗,聊什么话题,交往多久,甚至爱情观念。仅靠这些就可以看出来两个人的性格。这种时候加上多余的讲述反而此地无银,显得作者是在说假话一样。</blockquote><p>「此地无银」这个词用得很准：读者已经从行为里得出了结论，你再说一遍，等于告诉他「我担心你看不出来」。而一个不放心的作者，读者也不会放心。</p></section><section id="c3"><h2><span class="num">03</span>节奏之一：句子的长短</h2><p class="lead">这一集开宗明义地说「节奏这个词很宽泛，经常在完全不同的维度上被使用」，然后分了三个维度来讲。第一个维度是最表层的：句子本身的长短。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>全是同样长度的句子叠在一起，读起来累；长短交错才有张力。</li><li>要拉长句子时，往里加成分——加颜色、加额外的描述，是最省力的办法。</li><li>句子结构也要变：省主语、去谓语、改主语位置，避免句式重复。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="314" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=0" target="_blank" rel="noopener">P08 00:00</a></span>早上好,今天来说一下小说的节奏,节奏这个词很宽泛,经常在完全不同的维度上被使用,虽然说语言的节奏,一个小说如果全是相同长度的句子叠在一起,看起来就很累,很烦,写句子的时候可以有意识地控制一下,让长短句交错出现,读起来就更顺,句子的张力也强,需要长句的时候,可以像短句里添加成分,把句子拉长。</blockquote><p>这段话里有一个可以直接操作的动作：「往短句里添加成分」。他给了一个示范：</p><blockquote><span class="qts"><a class="ts" data-t="343" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=30" target="_blank" rel="noopener">P08 00:30</a></span>比如我要写，我经过门口，他看见我了吗，可以改成，我经过门口的红色招牌，一只手摆弄，风衣上的备用扣子，他看见我了吗。</blockquote><p>原句两段：「我经过门口。他看见我了吗。」短促、干净、有点冷。改句把中间的「经过门口」拆成了三个层次——招牌（环境）、手（动作）、扣子（细节）——然后才回到那个问题。读者的注意力被拉长了，而那个问题因为等了三拍，变得更重要了。</p><blockquote><span class="qts"><a class="ts" data-t="339" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=26" target="_blank" rel="noopener">P08 00:25</a></span>不知道加什么，加颜色总没错。</blockquote><p>这句是个实用到有点可爱的建议。当你需要把一个动作拉长却不知道加什么时，加视觉属性（颜色、材质、位置）是最安全的——它不会引入新的情节，也不会破坏节奏，只是让画面变厚。</p><h3>3.1 句式也要变</h3><blockquote><span class="qts"><a class="ts" data-t="354" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=41" target="_blank" rel="noopener">P08 00:41</a></span>之后可以尝试，玩弄句子的结构，避免句子的形式不断重复，可以省略句子中的主语，可以写一些没有谓语的句子，可以改变主语出现的位置。</blockquote><p>三条手段都是语法层面的：省主语（谁在做变得不重要）、去谓语（动作变成状态）、移主语（先给环境再给人）。它们的共同作用是打破「主谓宾、主谓宾」的机械感——而机械感正是让读者出戏的主要原因之一。</p></section><section id="c4"><h2><span class="num">04</span>节奏之二：叙述的详略与顺序</h2><p class="lead">第二个维度是「花多少句子讲一件事，以及按什么顺序讲」。这一层比句子层更接近结构。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>描写场景时从宏观到细节，先写显眼的，再写不易察觉的。</li><li>每个场景留几个视觉印象，读者的想象才有落脚点。</li><li>在读者期待的结果之前，先花篇幅写点不直接相关的东西——这是在拉长期待。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="371" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=58" target="_blank" rel="noopener">P08 00:57</a></span>然后说叙述上的节奏，这里主要指花费多少句子，在讲述和描写一件事上，以及讲述和描写的顺序,就比如去描写一个场景的时候,一般情况下都是从这个场景最宏观的部分开始写,然后慢慢过渡到场景里比较小的细节,先写显眼的,再写不易察觉的,另外就是最好在每个场景里都稍微留下几个视觉印象,方便读者想象。</blockquote><p>这段话里有两个独立的建议，可以分开用：</p><p><strong>顺序</strong>：宏观到微观。这不是唯一的写法，但它符合人进入一个陌生空间时的真实感知顺序——先看到整体，再注意到角落。用这个顺序写，读者的代入感不需要额外建立。</p><p><strong>密度</strong>：每个场景留几个视觉印象。注意是「几个」，不是「详细描写每个东西」——视觉印象的作用是给想象提供锚点，不是把画面填满。这一点和描写那一集（第一份手册）里的「鬼影一闪而过」是同一个道理。</p><h3>4.1 吊胃口：先写点别的</h3><blockquote><span class="qts"><a class="ts" data-t="397" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=83" target="_blank" rel="noopener">P08 01:23</a></span>在写读者期待的某个结果前，可以先花点篇幅，写些不直接相关的东西，吊读者的胃口。</blockquote><p>例子是一场赛跑：</p><blockquote><span class="qts"><a class="ts" data-t="404" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=91" target="_blank" rel="noopener">P08 01:30</a></span>比如一场赛跑，写究竟是谁冲线前，可以先写选手的状态，看起来什么样。</blockquote><p>这和第三份手册里提到的「题外话章节」是同一手法：在结果之前插入一段不推进情节的内容。区别在于，赛跑这个例子里插入的内容必须<strong>仍然属于这场比赛</strong>（选手状态、观众反应），所以它不是离题，是把镜头从终点移到跑道上。</p><h3>4.2 换角度，别换形容词</h3><blockquote><span class="qts"><a class="ts" data-t="411" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=98" target="_blank" rel="noopener">P08 01:38</a></span>在描述时，尽量从不同的角度去描述，不要每个东西都写颜色形状材质大小。</blockquote><p>他给了一个自嘲为「非常潦草」的例子，但它是全片最好的示范之一：</p><blockquote><span class="qts"><a class="ts" data-t="418" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=104" target="_blank" rel="noopener">P08 01:44</a></span>举个非常潦草的例子就是，他带回来一块红色的石头，半块蛋糕被压扁了，奶油粘在透明盒子上，一张明显被踩过无数次的传单，糊湿上面至少五种不同的鞋印，传单上写着，你要发财了。</blockquote><p>把这五样东西列出来看：石头（颜色）、蛋糕（形状被破坏）、奶油（粘连的状态）、传单（被踩的次数）、鞋印（数量）、文字（内容）。每一样用的观察维度都不同——颜色、形变、粘连、次数、数量、语义。这就是「从不同角度描述」的实际含义：不是给同一个东西换五个形容词，而是换五种<strong>观察方式</strong>。</p><p>而最后那句「你要发财了」是整段的笑点，也是它的转折：前面四样都是垃圾，读者以为在看清点行李，结果最后一张传单上写着祝福。这个反差不需要评论，读者自己会笑。</p></section><section id="c5"><h2><span class="num">05</span>节奏之三：情节的两种推进方式</h2><p class="lead">第三个维度最宏观：整个桥段怎么推进。讲者只给了两种模式，但足够覆盖大部分场景。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>来回切换：A 占上风，然后 B 占上风，反复几次，桥段就好看。</li><li>越来越强：一方每一句都比上一句更占上风，节奏越来越快。</li><li>在越来越强的结构里，插入几个「可能要逆转」的苗头，张力会更足。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="434" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=121" target="_blank" rel="noopener">P08 02:01</a></span>最后说故事上的节奏，在思考小说的情节发展时，需要把情节的节奏也纳入考虑，有两种简单常见的节奏,一种就是来回切换,如写两个人吵架的戏,可以先让一个人更占上风,吵着吵着就换另一个人更占上风,两个人来回切换几次,这个桥段就好看。另外一种是越来越强,同样用吵架做例子,那就是一个人越吵越占上风,而且每一句都比上一句更占上风,节奏越来越快,这样也好看。</blockquote><p>两种模式都举了现成的作品为例，这一段信息密度很高：</p><blockquote><span class="qts"><a class="ts" data-t="467" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=153" target="_blank" rel="noopener">P08 02:33</a></span>张爱玲的《倾城之恋》，就比较像这种来回切换的节奏，陀思妥耶夫斯基的《卡拉马佐夫兄弟》里，许多场对话。</blockquote><p>喜剧作品也被拿来当例子，说明这两种结构不只属于严肃文学：</p><blockquote><span class="qts"><a class="ts" data-t="476" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=163" target="_blank" rel="noopener">P08 02:42</a></span>如果你喜欢看喜人的话，《土豆吕严》的《羊来喽》就属于前者，《父亲的葬礼》《大笨钟》属于后者。</blockquote><h3>5.1 加一点变化</h3><blockquote><span class="qts"><a class="ts" data-t="483" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=170" target="_blank" rel="noopener">P08 02:50</a></span>在上面的基础上，还可以继续添加一些小变化，比如在越来越强的节奏里，加入数个，让读者以为强势方跟弱势方，可能要逆转的苗头。</blockquote><p>这一条很实用：单调的「越来越强」看久了会疲劳，因为在某一刻读者已经确认了结局。插入几个虚假的逆转信号，读者的判断会不断被推翻，注意力就重新被拉回来。注意是「苗头」而不是「逆转」——真的逆转会改变结构，苗头只是让读者多猜一次。</p><p>最后他用一个生活化的比喻收尾，顺便暴露了自己的状态：</p><blockquote><span class="qts"><a class="ts" data-t="492" href="https://www.bilibili.com/video/BV1kmeG6tEpW?t=179" target="_blank" rel="noopener">P08 02:59</a></span>可能要逆转的苗头，就像北京炸酱面，每一家都会在基础的形式下加入不同的食材搭配，不同的面码形成不同的风味，写这个比喻的时候我已经两个小时没吃饭。</blockquote><p>这句收尾很轻，但它其实在说一个重要的意思：结构是共通的（面 + 酱），变化在细节（面码）。两种节奏模式、加上无数种小变化，这就是这一集给出的全部工具。</p></section><section id="c6"><h2><span class="num">06</span>逻辑：不需要讲清楚</h2><p class="lead">最后一集回答一个几乎所有写作者都纠结过的问题：人物的行为要不要有合理的解释。答案分两层，都很干脆。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>简单的回答是不需要；复杂的回答是——问题不在作者有没有逻辑，而在作品要不要明确展现逻辑。</li><li>用一条简单的逻辑去解释人复杂的行为，反而是把人写小了。</li><li>让奇怪行为变得合理的，不是编一个理由，是那天的天气、他离开时的表情、风打在树叶上的声音。</li></ul></div><blockquote><span class="qts"><a class="ts" data-t="515" href="https://www.bilibili.com/video/BV1weaA68Ety?t=0" target="_blank" rel="noopener">P09 00:00</a></span>简单的回答是不需要</blockquote><p>然后他花了一整段澄清问题的边界，这段澄清很重要，因为很多人问错了问题：</p><blockquote><span class="qts"><a class="ts" data-t="515" href="https://www.bilibili.com/video/BV1weaA68Ety?t=0" target="_blank" rel="noopener">P09 00:00</a></span>早上好,今天来讲小说需不需要逻辑,简单的回答是不需要,复杂的回答是,首先这里要说明这个问题不可能是问作者有没有逻辑,哪怕是精神病患者或者小孩子,他们的思考也遵守一种他们的逻辑,这个问题也不是讨论作者有没有常识,如果是的话那就太容易了,没常识肯定不行。小说需不需要逻辑这个问题，是在讨论需不需要在作品中明确展现逻辑。</blockquote><p>这个区分把问题从「作者的能力」转到了「作品的选择」。作者当然要有逻辑——没有逻辑的人写不出连贯的东西；但作品不必把逻辑摊开给读者看。</p><h3>6.1 一个自私的决定</h3><blockquote><span class="qts"><a class="ts" data-t="542" href="https://www.bilibili.com/video/BV1weaA68Ety?t=28" target="_blank" rel="noopener">P09 00:27</a></span>比如一个无私的人突然做了自私的决定，小说需要讲清楚为什么，基于什么逻辑，这个无私的人才做了自私的决定吗，其实不需要。</blockquote><p>理由是人本身的样子：</p><blockquote><span class="qts"><a class="ts" data-t="555" href="https://www.bilibili.com/video/BV1weaA68Ety?t=41" target="_blank" rel="noopener">P09 00:40</a></span>现实中的人是复杂的，可能做了自私的决定。</blockquote><p>海明威这个例子很有说服力：同一个人在不同时间说的话互相矛盾，这不是虚伪，人本来就是这样。所以：</p><blockquote><span class="qts"><a class="ts" data-t="577" href="https://www.bilibili.com/video/BV1weaA68Ety?t=62" target="_blank" rel="noopener">P09 01:02</a></span>尝试用一个简单的逻辑，解释人复杂的行为模式，反而是把人写小了。</blockquote><h3>6.2 五子棋的比喻</h3><blockquote><span class="qts"><a class="ts" data-t="583" href="https://www.bilibili.com/video/BV1weaA68Ety?t=69" target="_blank" rel="noopener">P09 01:08</a></span>就好像是，在你尝试解开一盘，棘手的围棋死活题时，棋谱的主人说，这其实是五子棋的棋谱，连成五个子就赢了。</blockquote><p>这个比喻的妙处在于：五子棋的规则当然能解释棋谱上的每一个子，但它解释的是一个更简单的游戏。用简单逻辑解释复杂行为，得到的就是这种东西——一个通了、但变小了的解释。</p><blockquote><span class="qts"><a class="ts" data-t="591" href="https://www.bilibili.com/video/BV1weaA68Ety?t=76" target="_blank" rel="noopener">P09 01:17</a></span>连成五个子就赢了，一个角色之所以立体，是因为作者，给了他自相矛盾的空间。</blockquote><p>「自相矛盾的空间」是这一集的核心词。它不是指人物可以随便做事，而是指人物的行为之间可以不一致，而这种不一致本身就是他的立体感来源。你要做的是<strong>容纳</strong>矛盾，不是<strong>消除</strong>矛盾。</p><h3>6.3 读者说「没有逻辑」，其实是别的问题</h3><blockquote><span class="qts"><a class="ts" data-t="598" href="https://www.bilibili.com/video/BV1weaA68Ety?t=83" target="_blank" rel="noopener">P09 01:23</a></span>很多时候读者质疑，作者的故事没有逻辑。</blockquote><p>这句话把整集的落点从「人物」转到了「叙述」。读者的不适感是真实的，但他归因错了——他以为是人物的行为不合理，实际是叙述没有让他<strong>感觉到</strong>合理。接下来这段是全片最具体的一段：</p><blockquote><span class="qts"><a class="ts" data-t="601" href="https://www.bilibili.com/video/BV1weaA68Ety?t=87" target="_blank" rel="noopener">P09 01:26</a></span>使一个无私的人做出自私举动变得合理的方式,不是强行给这个变化编造出一个理由,而是那天的天气怎么样,他从家里离开的时候有没有反常的表情,不自然的小动作,跟别人对话时突如其来的沉默,风如何打在树叶上,发出什么样的令人不悦的声响,所有这些让读者感到不安的氛围塑造,使奇怪的行为变得合理,可以被接受。</blockquote><p>注意这段话里没有任何一条是「原因」。天气、表情、小动作、沉默、风声——它们都不解释行为，它们只做一件事：让读者在行为发生之前就不安。而不安的人不会追问合理性，他会接受。</p><div class="chart"><div class="ct">为什么氛围能替代解释 <span class="badge a">核心结构</span></div><svg viewBox="0 0 760 258" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif"><text x="14" y="24" font-size="15" font-weight="600" fill="#1a1a1a">两条路线：解释 vs 氛围</text><text x="14" y="242" font-size="10.5" fill="#6b7280">依据 P09 01:25–01:54</text><text x="24" y="60" font-size="12" font-weight="600" fill="#2563eb">作者给理由</text><text x="380" y="60" font-size="12" font-weight="600" fill="#059669">作者给条件</text><rect x="24" y="63" width="300" height="28" rx="5" fill="#2563eb" fill-opacity="0.09"/><text x="34" y="82" font-size="11" fill="#1a1a1a">编造一个理由</text><rect x="24" y="103" width="300" height="28" rx="5" fill="#2563eb" fill-opacity="0.09"/><text x="34" y="122" font-size="11" fill="#1a1a1a">读者追问因果</text><rect x="24" y="143" width="300" height="28" rx="5" fill="#2563eb" fill-opacity="0.09"/><text x="34" y="162" font-size="11" fill="#1a1a1a">被质疑</text><rect x="380" y="63" width="300" height="28" rx="5" fill="#059669" fill-opacity="0.09"/><text x="390" y="82" font-size="11" fill="#1a1a1a">营造不安的氛围</text><rect x="380" y="103" width="300" height="28" rx="5" fill="#059669" fill-opacity="0.09"/><text x="390" y="122" font-size="11" fill="#1a1a1a">读者先感到要出事</text><rect x="380" y="143" width="300" height="28" rx="5" fill="#059669" fill-opacity="0.09"/><text x="390" y="162" font-size="11" fill="#1a1a1a">被接受</text><path d="M324 76 C352.0 76, 352.0 76, 380 76" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.5" marker-end="url(#ar4)"/><path d="M324 116 C352.0 116, 352.0 116, 380 116" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.5" marker-end="url(#ar4)"/><path d="M324 156 C352.0 156, 352.0 156, 380 156" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.5" marker-end="url(#ar4)"/><defs><marker id="ar4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#475569"/></marker></defs></svg></div><blockquote><span class="qts"><a class="ts" data-t="629" href="https://www.bilibili.com/video/BV1weaA68Ety?t=114" target="_blank" rel="noopener">P09 01:54</a></span>是作者的叙述，使故事变得合理，作者自己给故事找逻辑，只会被读者质疑，聪明的作者，只是聪明的叙述，读者自会靠他们的想象，给故事找到逻辑。</blockquote><p>这四句是全片的收束，也和第二份手册（不说破）完全接得上：作者不提供答案，只提供条件；读者自己找到的逻辑，他才会认。</p></section><section id="c7"><h2><span class="num">07</span>收束：四个旋钮怎么一起调</h2><p class="lead">回到开头那张图。口吻、信息、速度、因果，四件事其实是一次决定的四个侧面：你让叙述者站在哪里。站定了，剩下的都是技术。</p><div class="keybox"><div class="kb-h">速读 · 3 条</div><ul><li>初稿写完之后，先找「他变得……」「他总是……」这类句子，全部改写成某个具体时刻。</li><li>每处背景交代都问一遍：这句话能不能删掉，让读者从行为里看出来？</li><li>每段结尾检查节奏：这一段是越来越紧，还是来回拉锯？两者都没有，就可能是一段平推。</li></ul></div><h3>7.1 四道检查</h3><div class="todobox"><div class="tb-h">动手做 · 4 项</div><ol><li>口吻：搜索「平时」「总是」「一直」这类词，逐个判断能不能换成「那天下午」「这一次」。</li><li>信息：把所有解释性的段落标出来，试着整段删掉，读一遍——读者还能不能懂？能懂就删。</li><li>速度：给每一节标一个箭头（↑越来越紧 / ↔来回 / →平推）。连续三节都是→，就要调整。</li><li>因果：如果一个人物做了反常的事，先别写理由。写三样当晚的异常细节，看够不够。</li></ol></div><h3>7.2 这一集为什么排在最后</h3><p>这四个视频的排列其实有它的道理：口吻是最容易改的（换掉几个词），信息处理需要动结构（删段、换视角），节奏要通篇看，而逻辑问题往往要等到改完前几项才暴露出来——很多「读者觉得不合理」的地方，在口吻改对、信息删干净之后，自己就消失了。</p><p>所以实际操作顺序建议反过来：先改口吻，再删信息，再调节奏，最后才去处理「逻辑」。而到了最后一步，你多半会发现需要处理的已经不多了。</p></section><section id="c8"><h2><span class="num">08</span>附录：校订记录与时间轴</h2><p class="lead">四集均为立绘口播 + 烧录字幕。校订以画面字幕为一手证据。</p><h3>A. 四集的时长与位置</h3><table><thead><tr><th>分集</th><th>标题</th><th>时长</th><th>本文位置</th></tr></thead><tbody>
+<tr><td>P05</td><td>讲故事</td><td>2 分 26 秒</td><td>第 01 章</td></tr>
+<tr><td>P06</td><td>交代信息</td><td>2 分 20 秒</td><td>第 02 章</td></tr>
+<tr><td>P08</td><td>节奏</td><td>3 分 14 秒</td><td>第 03–05 章</td></tr>
+<tr><td>P09</td><td>真的需要逻辑吗？</td><td>2 分 10 秒</td><td>第 06 章</td></tr>
+</tbody></table><h3>B. 主要修正</h3><table><thead><tr><th>类型</th><th>识别结果</th><th>实际原文</th><th>位置</th></tr></thead><tbody>
+<tr><td>叙述人称</td><td>第三程小说</td><td>第三人称小说</td><td>P05 00:51</td></tr>
+<tr><td>用词</td><td>说账吗</td><td>赊账吗</td><td>P05 01:24</td></tr>
+<tr><td>语序错乱</td><td>不要写／并且他平时会怎么样，而且他今天怎么了</td><td>不要写他平时会怎么样，而是写今天他怎么了</td><td>P05 01:36</td></tr>
+<tr><td>频道名</td><td>迪达森林的写字教程</td><td>滴答森林的写作教程</td><td>P06 00:33</td></tr>
+<tr><td>漏字</td><td>一头变异海</td><td>一头变异海豹，那就叫它海豹就可以了</td><td>P06 01:31</td></tr>
+<tr><td>词汇</td><td>完成足够</td><td>完全足够</td><td>P06 01:40</td></tr>
+<tr><td>幻觉文本</td><td>请不吝点赞、订阅、转发、打赏……</td><td>（原片为「仅靠这些就可以看出来两个人的性格」）</td><td>P06 02:00</td></tr>
+<tr><td>作品名</td><td>清晨之恋</td><td>倾城之恋</td><td>P08 02:33</td></tr>
+<tr><td>人名</td><td>托斯和耶夫斯基</td><td>陀思妥耶夫斯基</td><td>P08 02:37</td></tr>
+<tr><td>组合名</td><td>土豆旅言</td><td>土豆吕严</td><td>P08 02:44</td></tr>
+<tr><td>作品名</td><td>羊来了／大本宗</td><td>羊来喽／大笨钟</td><td>P08 02:44–02:47</td></tr>
+<tr><td>同音词</td><td>胡适上面至少五种不同的谐音</td><td>糊湿上面至少五种不同的鞋印</td><td>P08 01:55</td></tr>
+<tr><td>术语</td><td>吴子棋</td><td>五子棋</td><td>P09 01:14</td></tr>
+<tr><td>断句错误</td><td>是因为叙述／是一个无私的人……</td><td>是因为叙述出了问题／使一个无私的人……</td><td>P09 01:25</td></tr>
+</tbody></table><h3>C. 一处需要说明的处理</h3><p>第六集结尾（02:00 之后）语音识别再次输出了与内容无关的「请不吝点赞、订阅、转发、打赏……」，而画面字幕显示这一段讲的是「仅靠这些就可以看出来两个人的性格……显得作者是在说假话一样」。本文第 02 章结尾引用的就是这个重建版本。</p><p>这类幻觉在同一批素材里出现了两次（另一处在第二集的掩饰那一集），特征都是：出现在段落末尾、内容是视频平台常见的引导语、与上下文完全无关。识别置信度对这类错误没有提示作用。</p><h3>D. 引用的边界</h3><p>第八集提到的喜剧作品（《土豆吕严·羊来喽》《父亲的葬礼》《大笨钟》）仅按讲者原话转录，未逐一核对作品归属与年份。第九集关于海明威「谁也不赞同，尤其不赞同他自己」的说法，是讲者的概括，未回溯具体采访出处。这两处如需正式引用，建议以原始资料为准。</p></section></main></div><footer>依据 B 站《写作入门教程》讲故事、交代信息、节奏、逻辑四集整理 · 引文均可通过时间戳回溯原片</footer><div id="lb"><img id="lbi" src=""><div class="cap" id="lbc"></div></div><script>const secs=[...document.querySelectorAll('main h2,main h3')];
+const links=[...document.querySelectorAll('nav a')];
+const byId={};secs.forEach(s=>{if(s.id)byId[s.id]=s});
+function spy(){
+  let cur=null;
+  for(const s of secs){const r=s.getBoundingClientRect();
+    if(r.top<140&&r.bottom>140){cur=s;break}}
+  if(!cur&&secs.length)cur=secs[0];
+  links.forEach(a=>a.classList.toggle('on',cur&&a.getAttribute('href')==='#'+cur.id));
+}
+addEventListener('scroll',spy,{passive:true});spy();
+
+const p=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+document.querySelectorAll('[data-t]').forEach(e=>{
+  e.addEventListener('click',ev=>{
+    const t=parseFloat(e.dataset.t);
+    let best=null,bd=1e9;
+    document.querySelectorAll('.seg').forEach(s=>{
+      const st=parseFloat(s.dataset.start);
+      const d=Math.abs(st-t);
+      if(d<bd){bd=d;best=s}
+    });
+    if(best&&bd<25){ev.preventDefault();best.scrollIntoView({behavior:'smooth',block:'center'});
+      best.style.background='var(--blueL)';setTimeout(()=>best.style.background='',1400);}
+  });
+});
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),
+      lbc=document.getElementById('lbc');
+document.querySelectorAll('figure img').forEach(im=>{
+  im.addEventListener('click',()=>{
+    lbi.src=im.src;lbc.textContent=im.dataset.cap||'';
+    lb.classList.add('on');document.body.style.overflow='hidden';});
+});
+lb.addEventListener('click',()=>{lb.classList.remove('on');document.body.style.overflow=''});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');document.body.style.overflow=''}});
+</script></body></html>
